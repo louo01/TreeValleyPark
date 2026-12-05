@@ -20,12 +20,12 @@
 
 ## 🚀 上傳到 GitHub 並開啟 GitHub Pages 教學
 
-本資料夾（`github-upload/`）已過濾掉開發中舊檔，**直接把本資料夾內的所有檔案與 `src/` 資料夾上傳到 GitHub 倉庫根目錄即可！**
+本資料夾（`github-upload/`）已過濾舊檔並採用**零子資料夾（全檔案同一層）**設計，**可直接按 `Ctrl + A` 全選所有檔案透過 GitHub 網頁版按鈕一次上傳！**
 
-### 方法一：網頁直接拖曳上傳（最簡單）
+### 方法一：網頁點擊選檔 / 拖曳上傳（最簡單）
 1. 登入 GitHub，點擊右上角 **`+`** → **`New repository`**，建立新倉庫（例如 `tree-valley-adventure`），設為 **Public**。
 2. 進入新倉庫後點擊 **`uploading an existing file`**。
-3. 打開本機的 `github-upload` 資料夾，**全選裡面的所有檔案與資料夾**（包含 `index.html`、`styles.css`、`favicon.svg`、`manifest.webmanifest`、`.nojekyll`、`LICENSE`、`README.md` 與 `src/`）拖曳進 GitHub 上傳區，點擊 **`Commit changes`**。
+3. 打開本機的 `github-upload` 資料夾，點擊 **`choose your files`**（或直接把裡面的全部檔案拖曳進上傳框），**`Ctrl + A` 全選裡面的 15 個檔案**一次上傳，完成後滑到下方點擊 **`Commit changes`**。
 4. 點擊倉庫上方 **`Settings`** → 左側 **`Pages`**：
    - **Source** 選擇 `Deploy from a branch`
    - **Branch** 選擇 `main`（資料夾選 `/ (root)`）→ 點擊 **`Save`**
@@ -47,4 +47,4 @@ git push -u origin main
 
 ## 📄 授權與免責聲明
 - 本專案為**非官方教育互動創作**，僅供親子探索與教育展示用途；園區實際開放時間、展覽與體驗規範請以台南樹谷園區及各館方官方公告為準。
-- 遊戲內所有 3D 場景、角色模型與音效程式皆為原創編寫並採用 **MIT License** 授權（見 `LICENSE`）；內附 `src/vendor/three.min.js`（Three.js r147）亦依其原 **MIT License** 授權使用。
+- 遊戲內所有 3D 場景、角色模型與音效程式皆為原創編寫並採用 **MIT License** 授權（見 `LICENSE`）；內附 `three.min.js`（Three.js r147）亦依其原 **MIT License** 授權使用。

@@ -372,13 +372,7 @@ window.TreeValley = window.TreeValley || {};
       );
       shineBot.position.set(sx + 0.026, -0.048, 0.515);
 
-      const blush = makeSphere(isGirl ? 0.095 : 0.075, isGirl ? 0xff8fa3 : 0xffa69e, 0.9);
-      blush.castShadow = false;
-      blush.receiveShadow = false;
-      blush.scale.set(1.2, 0.65, 0.28);
-      blush.position.set(sx * 1.54, -0.135, 0.44);
-
-      headGroup.add(eye, shineTop, shineBot, blush);
+      headGroup.add(eye, shineTop, shineBot);
 
       if (!isGirl) {
         // 帥氣英挺劍眉

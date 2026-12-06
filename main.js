@@ -191,8 +191,8 @@ class TreeValleyGame {
 
     document.getElementById("btn-avatar").addEventListener("click", () => {
       sound.playClick();
-      const styles = ["explorer", "ribbon", "dino"];
-      const names = { explorer: "👦 元氣小樹（吊帶褲）", ribbon: "🎀 貝雷小花（雙馬尾）", dino: "🦖 恐龍小嵐（連帽衫）" };
+      const styles = ["explorer", "ribbon"];
+      const names = { explorer: "👦 帥氣風男生（學院外套）", ribbon: "👧 氣質風女生（優雅長髮）" };
       const idx = (styles.indexOf(this.state.player.avatarStyle) + 1) % styles.length;
       const next = styles[idx];
       this.state.player.avatarStyle = next;

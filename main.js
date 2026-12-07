@@ -150,9 +150,10 @@ class TreeValleyGame {
       this.keys.delete(e.key.toLowerCase());
     });
 
-    // 點擊 3D 世界地面直接走過去
+    // 點擊 3D 世界地面直接走過去（左手操縱搖桿時忽略另一手的誤觸）
     this.canvas.addEventListener("pointerdown", (e) => {
       if (this.isAnyModalOpen()) return;
+      if (Math.hypot(this.joyVec.x, this.joyVec.y) > 0.15) return;
       sound.ensureContext();
       const pt = this.renderer.screenToWorld(e.clientX, e.clientY);
       if (!pt) return;
@@ -295,8 +296,60 @@ class TreeValleyGame {
       });
     });
 
-    // 觸控虛擬搖桿
+    // 觸控虛擬搖桿與平板防誤觸縮放防護
     this.bindJoystick();
+    this.setupTabletTouchGuard();
+  }
+
+  setupTabletTouchGuard() {
+    const prevent = (e) => e.preventDefault();
+
+    // iOS / iPadOS Safari 原生會忽略 viewport 的 user-scalable=no，需明確攔截手勢與縮放事件
+    for (const evt of ["gesturestart", "gesturechange", "gestureend"]) {
+      document.addEventListener(evt, prevent, { passive: false });
+    }
+
+    // 禁止多指同時觸控（例如左手按搖桿時右手誤觸畫面或掌緣碰到邊緣）引發系統捏合放大；同時保留雙手邊移動邊按「A 探索鈕」等按鈕的點擊
+    const clickableSel = "button, a, .teleport-card, .stamp-card, .avatar-opt, .npc-guide-card";
+    document.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches && e.touches.length > 1 && !e.target.closest(clickableSel)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    // 防止連點非按鈕區域（如 3D 畫布、彈窗背景）觸發雙擊網頁放大，同時保留按鈕／對話卡快速連點功能
+    document.addEventListener("dblclick", prevent, { passive: false });
+    let lastTapAt = 0;
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        if (e.touches && e.touches.length > 0) return;
+        const now = Date.now();
+        const dt = now - lastTapAt;
+        lastTapAt = now;
+        if (dt > 0 && dt < 320 && !e.target.closest(clickableSel)) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", () => this.resizeCanvas());
+    }
   }
 
   bindJoystick() {

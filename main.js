@@ -493,6 +493,7 @@ class TreeValleyGame {
     this.elNpcName.textContent = `${npc.emoji} ${npc.name}`;
     this.elNpcBox.classList.remove("hidden");
     this.elLiveCard.classList.add("hidden");
+    sound.playDialogueAdvance();
     this.typeNpcLine(npc.lines[0]);
   }
 
@@ -502,6 +503,7 @@ class TreeValleyGame {
     this.npcSession.typing = true;
     this.elNpcText.textContent = "";
     let i = 0;
+    let blipStep = 0;
     this.typeTimer = setInterval(() => {
       if (!this.npcSession) {
         clearInterval(this.typeTimer);
@@ -509,7 +511,11 @@ class TreeValleyGame {
       }
       i += 1;
       this.elNpcText.textContent = text.slice(0, i);
-      if (i % 2 === 1) sound.playVoiceBlip();
+      const ch = text[i - 1];
+      if (i % 4 === 1 && !/[\s，。！？～「」『』、（）()]/.test(ch)) {
+        sound.playVoiceBlip(this.npcSession.npc.id, blipStep);
+        blipStep += 1;
+      }
       if (i >= text.length) {
         clearInterval(this.typeTimer);
         this.npcSession.typing = false;
@@ -523,15 +529,17 @@ class TreeValleyGame {
       clearInterval(this.typeTimer);
       this.elNpcText.textContent = this.npcSession.fullText;
       this.npcSession.typing = false;
-      sound.playClick();
+      sound.playDialogueAdvance();
       return;
     }
     this.npcSession.index += 1;
     if (this.npcSession.index >= this.npcSession.npc.lines.length) {
       this.npcSession = null;
       this.elNpcBox.classList.add("hidden");
+      sound.playDialogueAdvance();
       this.updateLiveCard(this.state.activeFacility);
     } else {
+      sound.playDialogueAdvance();
       this.typeNpcLine(this.npcSession.npc.lines[this.npcSession.index]);
     }
   }

@@ -100,10 +100,40 @@ window.TreeValley = window.TreeValley || {};
       this.playTone(pitch, 0.04, "sine", 0.024);
     }
 
-    playVoiceBlip() {
-      // 可愛角色對話音節嘟嘟聲
-      const base = 460 + Math.random() * 260;
-      this.playTone(base, 0.042, "triangle", 0.038);
+    playVoiceBlip(npcId = "npc-guide", step = 0) {
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      // 依角色個性提供溫潤柔和、無刺耳感的木琴/氣泡音節（五聲音階旋律）
+      const profiles = {
+        "npc-owl": { base: 295, wave: "sine", glide: 1.08, vol: 0.036, dur: 0.068 },   // 博學小梟：沉穩低柔咕呼音
+        "npc-capy": { base: 245, wave: "sine", glide: 0.94, vol: 0.038, dur: 0.072 },  // 卡皮園長：慵懶圓潤水豚音
+        "npc-coach": { base: 392, wave: "triangle", glide: 1.12, vol: 0.026, dur: 0.052 }, // 山羌教練：明快有朝氣
+        "npc-guide": { base: 466, wave: "sine", glide: 1.05, vol: 0.032, dur: 0.056 }  // 西西領航員：親切輕快音色
+      };
+      const p = profiles[npcId] || profiles["npc-guide"];
+      const scale = [1, 1.122, 1.26, 1.498, 1.335];
+      const freq = p.base * scale[step % scale.length] * (0.98 + Math.random() * 0.04);
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = p.wave;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * p.glide, now + p.dur);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(p.vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + p.dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + p.dur + 0.02);
+    }
+
+    playDialogueAdvance() {
+      this.playTone(523.25, 0.06, "sine", 0.045, 0);
+      this.playTone(659.25, 0.08, "sine", 0.04, 0.04);
     }
 
     playStamp() {

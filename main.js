@@ -91,9 +91,13 @@ class TreeValleyGame {
     this.elBtnLiveExplore = document.getElementById("btn-live-explore");
 
     this.elNpcBox = document.getElementById("npc-dialogue");
+    this.elNpcAvatar = document.getElementById("npc-avatar-badge");
     this.elNpcName = document.getElementById("npc-nameplate");
+    this.elNpcRole = document.getElementById("npc-role");
+    this.elNpcProgress = document.getElementById("npc-progress");
     this.elNpcText = document.getElementById("npc-text");
     this.elBtnNpcNext = document.getElementById("btn-npc-next");
+    this.elNpcNextLabel = document.getElementById("npc-next-label");
 
     this.elFacilityModal = document.getElementById("facility-modal");
     this.elModalRibbon = document.getElementById("modal-ribbon");
@@ -258,7 +262,7 @@ class TreeValleyGame {
       e.stopPropagation();
       this.advanceNpcDialogue();
     });
-    this.elNpcBox.querySelector(".npc-bubble").addEventListener("click", () => this.advanceNpcDialogue());
+    this.elNpcBox.querySelector(".npc-guide-card").addEventListener("click", () => this.advanceNpcDialogue());
 
     this.elBtnDoInteractive.addEventListener("click", () => this.runFacilityInteractive());
     this.elBtnCollectStamp.addEventListener("click", () => {
@@ -489,49 +493,31 @@ class TreeValleyGame {
   }
 
   startNpcDialogue(npc) {
-    this.npcSession = { npc, index: 0, typing: false, fullText: "" };
-    this.elNpcName.textContent = `${npc.emoji} ${npc.name}`;
+    this.npcSession = { npc, index: 0 };
+    if (this.elNpcAvatar) this.elNpcAvatar.textContent = npc.emoji;
+    this.elNpcName.textContent = npc.name;
+    if (this.elNpcRole) this.elNpcRole.textContent = npc.role || "樹谷園區導覽員";
     this.elNpcBox.classList.remove("hidden");
     this.elLiveCard.classList.add("hidden");
-    sound.playDialogueAdvance();
-    this.typeNpcLine(npc.lines[0]);
+    sound.playNpcGreeting(npc.id);
+    this.renderNpcLine();
   }
 
-  typeNpcLine(text) {
-    clearInterval(this.typeTimer);
-    this.npcSession.fullText = text;
-    this.npcSession.typing = true;
-    this.elNpcText.textContent = "";
-    let i = 0;
-    let blipStep = 0;
-    this.typeTimer = setInterval(() => {
-      if (!this.npcSession) {
-        clearInterval(this.typeTimer);
-        return;
-      }
-      i += 1;
-      this.elNpcText.textContent = text.slice(0, i);
-      const ch = text[i - 1];
-      if (i % 4 === 1 && !/[\s，。！？～「」『』、（）()]/.test(ch)) {
-        sound.playVoiceBlip(this.npcSession.npc.id, blipStep);
-        blipStep += 1;
-      }
-      if (i >= text.length) {
-        clearInterval(this.typeTimer);
-        this.npcSession.typing = false;
-      }
-    }, 28);
+  renderNpcLine() {
+    if (!this.npcSession) return;
+    const { npc, index } = this.npcSession;
+    const total = npc.lines.length;
+    if (this.elNpcProgress) this.elNpcProgress.textContent = `${index + 1} / ${total}`;
+    if (this.elNpcNextLabel) this.elNpcNextLabel.textContent = index + 1 >= total ? "我知道了 ✓" : "下一段 ➜";
+    // 重新觸發微淡入動畫並整句清晰呈現（不使用打字機電子音）
+    this.elNpcText.style.animation = "none";
+    void this.elNpcText.offsetWidth;
+    this.elNpcText.style.animation = "";
+    this.elNpcText.textContent = npc.lines[index];
   }
 
   advanceNpcDialogue() {
     if (!this.npcSession) return;
-    if (this.npcSession.typing) {
-      clearInterval(this.typeTimer);
-      this.elNpcText.textContent = this.npcSession.fullText;
-      this.npcSession.typing = false;
-      sound.playDialogueAdvance();
-      return;
-    }
     this.npcSession.index += 1;
     if (this.npcSession.index >= this.npcSession.npc.lines.length) {
       this.npcSession = null;
@@ -540,7 +526,7 @@ class TreeValleyGame {
       this.updateLiveCard(this.state.activeFacility);
     } else {
       sound.playDialogueAdvance();
-      this.typeNpcLine(this.npcSession.npc.lines[this.npcSession.index]);
+      this.renderNpcLine();
     }
   }
 
@@ -917,9 +903,9 @@ class TreeValleyGame {
         if (nowMs - lastAt > 4200 && this.elNpcBox.classList.contains("hidden")) {
           this.npcLastReact.set(npc.id, nowMs);
           const reactions = {
-            "npc-guide": ["💖", "嗨嗨～小探險家！按空白鍵可以聽我介紹樹谷喔！"],
-            "npc-owl": ["💡", "呼呼～歡迎來科學館看恐龍、新B廳與新C廳！"],
-            "npc-capy": ["🍊", "歡迎來樹谷農場！記得去摸摸水豚君的頭頂橘子喔～"],
+            "npc-guide": ["📍", "你好！需要園區路線導覽的話，按空白鍵就能看導覽說明喔。"],
+            "npc-owl": ["🏛️", "歡迎來到生活科學館！館內恐龍骨骼與新展廳都很值得一看。"],
+            "npc-capy": ["🍊", "歡迎來樹谷農場！旁邊的介紹牌靠近就會自動展開喔。"],
             "npc-coach": ["💪", "小勇者你好！準備好挑戰雲端歷險與空中滑索了嗎？"]
           };
           const [emoji, greeting] = reactions[npc.id] || ["✨", "嗨！一起探險吧！"];

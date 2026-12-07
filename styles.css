@@ -376,82 +376,101 @@ kbd {
   font-weight: 900;
 }
 
-/* NPC Dialogue */
+/* 導覽員解說卡片 */
 #npc-dialogue {
   position: absolute;
-  bottom: 24px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(600px, calc(100vw - 32px));
+  width: min(620px, calc(100vw - 32px));
   z-index: 30;
-  animation: popUp 0.2s ease;
+  animation: popUp 0.22s cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
 #npc-dialogue.hidden {
   display: none;
 }
 
-.npc-nameplate {
-  display: inline-block;
-  background: #ff9f43;
-  color: #fffdf4;
-  font-weight: 900;
-  font-size: 14px;
-  padding: 6px 18px;
-  border-radius: 999px;
-  margin-left: 20px;
-  margin-bottom: -12px;
-  position: relative;
-  z-index: 2;
-  transform: rotate(-2deg);
-  border: 3px solid #fffdf4;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
-}
-
-.npc-bubble {
-  position: relative;
-  background: #fffdf4;
-  border: 5px solid #eadbb5;
-  border-radius: 34px;
-  padding: 24px 28px 22px;
+.npc-guide-card {
+  background: rgba(255, 253, 244, 0.97);
+  border: 4px solid #8ad9a5;
+  border-radius: 24px;
+  padding: 14px 18px;
   box-shadow: var(--tv-shadow);
-  min-height: 92px;
-}
-
-.npc-bubble p {
-  font-size: 16px;
-  line-height: 1.7;
-  font-weight: 800;
-  color: var(--tv-text);
-  padding-right: 28px;
-}
-
-.tv-btn-triangle {
-  position: absolute;
-  right: 18px;
-  bottom: 12px;
-  width: 34px;
-  height: 34px;
-  border: none;
-  border-radius: 50%;
-  background: #ff9f43;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 900;
   cursor: pointer;
+}
+
+.npc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.npc-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.npc-avatar-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #e9fbf0;
+  border: 2px solid #8ad9a5;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
 }
 
-.tv-btn-triangle span {
-  display: inline-block;
-  animation: tvBounce 0.85s infinite ease-in-out;
+.npc-nameplate {
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--tv-text);
+  line-height: 1.2;
 }
 
-@keyframes tvBounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+.npc-role {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--tv-green-dark);
+}
+
+.npc-progress {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tv-cream-dark);
+  color: var(--tv-text-soft);
+}
+
+.npc-text {
+  font-size: 15px;
+  line-height: 1.65;
+  font-weight: 700;
+  color: var(--tv-text);
+  min-height: 50px;
+  animation: npcLineIn 0.18s ease;
+}
+
+.npc-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 2px dashed #dceee1;
+}
+
+@keyframes npcLineIn {
+  from { opacity: 0.25; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .avatar-picker {

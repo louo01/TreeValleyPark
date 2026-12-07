@@ -203,11 +203,12 @@ window.TreeValley = window.TreeValley || {};
       meadowPad.receiveShadow = true;
       this.scene.add(meadowPad);
 
-      // 園區石板步行道（對齊衛星圖真實動線）
-      addPathSeg(1300, 1080, 1300, 680, 56); // 西側商店街通往懷舊餐廳
-      addPathSeg(1300, 680, 1180, 680, 56);
-      addPathSeg(1180, 680, 1180, 440, 54); // 通往太陽能停車場
-      addPathSeg(1300, 1080, 1030, 1020, 56); // 通往音樂廳／7-11
+      // 園區石板步行道（對齊衛星圖真實動線，嚴格避開建築與柵欄）
+      addPathSeg(1300, 1080, 1300, 440, 56); // 西側商店街沿懷舊餐廳東側直通太陽能停車場
+      addPathSeg(1300, 680, 1180, 680, 56);  // 懷舊餐廳前廣場步道
+      addPathSeg(1300, 440, 1180, 440, 54);  // 太陽能停車場入口步道
+      addPathSeg(1300, 1080, 1030, 1080, 56); // 中心路北側商店街步道（經 7-11 前往音樂廳）
+      addPathSeg(1030, 1080, 1030, 1005, 56);
       addPathSeg(1380, 1020, 1970, 1020, 72); // 跨過中心東路斑馬線至科學館南側廣場
       addPathSeg(1970, 1020, 1970, 820, 78); // 科學館大門正道
       addPathSeg(1690, 1020, 1690, 920, 64); // 戶外恐龍廣場步道
@@ -232,16 +233,17 @@ window.TreeValley = window.TreeValley || {};
       addPathSeg(3520, 1105, 3520, 1985, 56);
       addPathSeg(3520, 1985, 3745, 1985, 56);
 
-      // 延伸支線步道串聯西北綠能區、東北苗圃溫室與南側生態林帶（消除空曠感）
+      // 延伸支線步道串聯西北綠能區、東北苗圃溫室與南側生態林帶（消除空曠感並繞開建築）
       addPathSeg(740, 1120, 740, 880, 48);
-      addPathSeg(740, 880, 580, 880, 48);
-      addPathSeg(528, 830, 528, 450, 48);
+      addPathSeg(740, 880, 615, 880, 48);
+      addPathSeg(615, 880, 615, 450, 48);
+      addPathSeg(615, 450, 550, 450, 48);
       addPathSeg(740, 1480, 840, 1515, 44);
       addPathSeg(3520, 1105, 3520, 550, 50);
       addPathSeg(3520, 550, 3695, 550, 50);
       addPathSeg(3520, 1438, 3630, 1438, 44);
-      addPathSeg(1380, 1520, 1380, 2170, 50);
-      addPathSeg(1380, 2170, 1390, 2170, 50);
+      addPathSeg(1430, 1520, 1430, 2170, 50);
+      addPathSeg(1430, 2170, 1390, 2170, 50);
       addPathSeg(2498, 2120, 2498, 2290, 46);
 
       // 中心路 × 中心東路入口廣場 + 樹谷太陽徽章
@@ -783,18 +785,20 @@ window.TreeValley = window.TreeValley || {};
         }
       }
 
-      // 農場西大門木頭迎賓拱門 + 彩旗
-      const gateX = 2520 * S;
-      const gateZ = 1105 * S;
-      addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 1030 * S, 0x9c6644);
-      addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 1180 * S, 0x9c6644);
-      addBox(this.scene, 0.5, 0.45, 6.8, gateX, 2.75, gateZ, 0xb8824c);
-      const bannerCols = [0xff6b6b, 0xffd43b, 0x4dabf7, 0x51cf66, 0xff922b];
-      for (let i = 0; i < 5; i++) {
-        const flag = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.55, 3), mat(bannerCols[i]));
-        flag.rotation.x = Math.PI;
-        flag.position.set(gateX, 2.35, (1048 + i * 28) * S);
-        this.scene.add(flag);
+      // 農場西大門與東大門木頭迎賓拱門 + 彩旗
+      for (const gx of [2520, 3391]) {
+        const gateX = gx * S;
+        const gateZ = 1105 * S;
+        addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 1030 * S, 0x9c6644);
+        addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 1180 * S, 0x9c6644);
+        addBox(this.scene, 0.5, 0.45, 6.8, gateX, 2.75, gateZ, 0xb8824c);
+        const bannerCols = [0xff6b6b, 0xffd43b, 0x4dabf7, 0x51cf66, 0xff922b];
+        for (let i = 0; i < 5; i++) {
+          const flag = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.55, 3), mat(bannerCols[i]));
+          flag.rotation.x = Math.PI;
+          flag.position.set(gateX, 2.35, (1048 + i * 28) * S);
+          this.scene.add(flag);
+        }
       }
 
       // 公園與環湖自行車道路燈

@@ -1126,6 +1126,12 @@ kbd {
   gap: 12px;
 }
 
+@media (min-width: 561px) {
+  .teleport-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 560px) {
   .teleport-cards {
     grid-template-columns: 1fr;

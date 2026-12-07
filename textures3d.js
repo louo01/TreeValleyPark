@@ -130,8 +130,49 @@ window.TreeValley = window.TreeValley || {};
     return tex;
   }
 
+  function createMeadowTexture() {
+    const c = makeCanvas(256, 256);
+    const ctx = c.getContext("2d");
+    // 溫潤自然的日照草坪綠（無螢光感，與周圍森林草地和諧過渡）
+    ctx.fillStyle = "#76c054";
+    ctx.fillRect(0, 0, 256, 256);
+
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 67 + 19) % 256;
+      const y = (i * 113 + 31) % 256;
+      ctx.fillStyle = i % 2 === 0 ? "rgba(136, 206, 98, 0.45)" : "rgba(102, 174, 72, 0.35)";
+      ctx.beginPath();
+      ctx.ellipse(x, y, 8 + (i % 5), 5 + (i % 4), (i % 6) * 0.4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // 零星小草叢與柔和雛菊點綴
+    for (let i = 0; i < 28; i++) {
+      const x = 24 + ((i * 83) % 208);
+      const y = 24 + ((i * 149) % 208);
+      ctx.fillStyle = i % 3 === 0 ? "rgba(255, 250, 224, 0.72)" : "rgba(255, 232, 163, 0.55)";
+      ctx.beginPath();
+      ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 外緣柔和羽化漸層，讓大草原與周圍地貌自然融合無生硬方塊邊
+    ctx.globalCompositeOperation = "destination-in";
+    const grad = ctx.createRadialGradient(128, 128, 72, 128, 128, 126);
+    grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+    grad.addColorStop(0.75, "rgba(255, 255, 255, 0.92)");
+    grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.globalCompositeOperation = "source-over";
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
   window.TreeValley.Textures3D = {
     createGrassTexture,
+    createMeadowTexture,
     createStonePathTexture,
     createBrickTexture,
     createWoodTexture,

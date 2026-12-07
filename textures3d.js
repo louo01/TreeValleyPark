@@ -103,7 +103,7 @@ window.TreeValley = window.TreeValley || {};
     return tex;
   }
 
-  function createBikePathTexture() {
+  function createBikePathTexture(withLines = true) {
     const c = makeCanvas(256, 256);
     const ctx = c.getContext("2d");
     // 溫潤陶紅磚色園區自行車道鋪面
@@ -115,10 +115,12 @@ window.TreeValley = window.TreeValley || {};
       ctx.fillStyle = i % 2 === 0 ? "rgba(255, 238, 224, 0.1)" : "rgba(130, 62, 44, 0.09)";
       ctx.fillRect(x, y, 3, 2);
     }
-    // 兩側淡淡乳白邊線
-    ctx.fillStyle = "rgba(255, 250, 238, 0.72)";
-    ctx.fillRect(0, 10, 256, 8);
-    ctx.fillRect(0, 238, 256, 8);
+    if (withLines) {
+      // 兩側淡淡乳白邊線
+      ctx.fillStyle = "rgba(255, 250, 238, 0.72)";
+      ctx.fillRect(0, 10, 256, 8);
+      ctx.fillRect(0, 238, 256, 8);
+    }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;

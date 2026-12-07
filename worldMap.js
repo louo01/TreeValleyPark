@@ -32,6 +32,8 @@ window.TreeValley = window.TreeValley || {};
   const SERVICE_CENTER_RECT = { x: 130, y: 1225, w: 170, h: 95 };
   // 樹谷懷舊餐廳 & 親子烘焙坊（中心路 8 號旁，科學館斜對面）
   const RESTAURANT_RECT = { x: 730, y: 1120, w: 180, h: 100 };
+  // 樹之谷・瘦砂生態中心歐式森林小屋（南側生態綠地）
+  const TREE_VALLEY_COTTAGE_RECT = { x: 785, y: 1475, w: 120, h: 80 };
 
   // 科學館外牆與室內隔間（南側大門 x: 710..890，東側連通農場步道側門 y: 520..640）
   const MUSEUM_WALL_SEGMENTS = [
@@ -62,7 +64,8 @@ window.TreeValley = window.TreeValley || {};
     ...MUSEUM_WALL_SEGMENTS,
     ...FARM_FENCE_SEGMENTS,
     SERVICE_CENTER_RECT,
-    RESTAURANT_RECT
+    RESTAURANT_RECT,
+    TREE_VALLEY_COTTAGE_RECT
   ];
 
   // 可互動挖掘的考古化石彩蛋點
@@ -109,9 +112,9 @@ window.TreeValley = window.TreeValley || {};
       [1640, 95, "sakura"], [1940, 95, "oak"], [2240, 95, "golden"], [2520, 95, "sakura"],
       // 廣場周邊自然點綴（完全不壓道路與地標）
       [220, 965, "oak"], [635, 1215, "golden"], [1035, 975, "oak"], [1285, 1020, "sakura"],
-      // 風之谷湖畔周圍
-      [215, 1620, "oak"], [810, 1690, "sakura"], [755, 1875, "oak"],
-      [330, 1890, "golden"], [540, 1915, "oak"],
+      // 風之谷與樹之谷湖畔周圍
+      [215, 1620, "oak"], [695, 1825, "sakura"], [735, 1925, "oak"],
+      [330, 1890, "golden"], [540, 1915, "oak"], [990, 1525, "sakura"],
       // 農場林蔭（避開柵欄與入口）
       [1630, 585, "oak"], [1650, 1005, "oak"], [1925, 1015, "golden"],
       [2555, 665, "sakura"], [2560, 1010, "oak"],
@@ -211,20 +214,37 @@ window.TreeValley = window.TreeValley || {};
       }
     }
 
-    // 與風之谷生態湖水域碰撞（木棧橋 x:484..556, y:1430..1535 可正常行走）
-    const onPier = x >= 484 && x <= 556 && y >= 1430 && y <= 1538;
-    if (!onPier) {
-      const lx = 500;
-      const ly = 1600;
-      const rx = 216 + radius;
-      const ry = 132 + radius;
-      const nxNorm = (x - lx) / rx;
-      const nyNorm = (y - ly) / ry;
-      const ellDist = Math.hypot(nxNorm, nyNorm);
-      if (ellDist < 1) {
-        const safeDist = ellDist || 0.001;
-        x = lx + (nxNorm / safeDist) * rx;
-        y = ly + (nyNorm / safeDist) * ry;
+    // 1) 風之谷曼陀林湖水域碰撞（曼陀林橋 x: 508..568, y: 1500..1775 可通行並附護欄防掉水）
+    if (y >= 1525 && y <= 1765 && x >= 502 && x <= 574) {
+      x = Math.max(516, Math.min(560, x));
+    } else {
+      for (const [lx, ly, baseRx, baseRy] of [[415, 1645, 155, 125], [585, 1645, 95, 62]]) {
+        const rx = baseRx + radius;
+        const ry = baseRy + radius;
+        const nxNorm = (x - lx) / rx;
+        const nyNorm = (y - ly) / ry;
+        const ellDist = Math.hypot(nxNorm, nyNorm);
+        if (ellDist < 1) {
+          const safeDist = ellDist || 0.001;
+          x = lx + (nxNorm / safeDist) * rx;
+          y = ly + (nyNorm / safeDist) * ry;
+        }
+      }
+    }
+
+    // 2) 樹之谷瘦砂湖水域碰撞
+    {
+      const slx = 885;
+      const sly = 1805;
+      const srx = 105 + radius;
+      const sry = 65 + radius;
+      const snx = (x - slx) / srx;
+      const sny = (y - sly) / sry;
+      const sellDist = Math.hypot(snx, sny);
+      if (sellDist < 1) {
+        const safeDist = sellDist || 0.001;
+        x = slx + (snx / safeDist) * srx;
+        y = sly + (sny / safeDist) * sry;
       }
     }
 
@@ -239,6 +259,7 @@ window.TreeValley = window.TreeValley || {};
     ADVENTURE_BOUNDS,
     SERVICE_CENTER_RECT,
     RESTAURANT_RECT,
+    TREE_VALLEY_COTTAGE_RECT,
     MUSEUM_WALL_SEGMENTS,
     FARM_FENCE_SEGMENTS,
     FOSSIL_SPOTS,

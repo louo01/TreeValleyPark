@@ -630,7 +630,7 @@ class TreeValleyGame {
 
     if (this.state.stamps.size === FACILITIES.length && isNew) {
       sound.playAllClear();
-      this.showToast("🏆 樹谷積分 +200 分！已集滿全部 21 個探索印章啦！");
+      this.showToast(`🏆 樹谷積分 +200 分！已集滿全部 ${FACILITIES.length} 個探索印章啦！`);
     } else if (isNew) {
       sound.playStamp();
       this.showToast(`🍃 樹谷積分 +200 分！獲得「${fac.name}」印章 (${this.state.stamps.size}/${FACILITIES.length})`);

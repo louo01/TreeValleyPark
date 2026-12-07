@@ -412,7 +412,7 @@ window.TreeValley = window.TreeValley || {};
   }
 
   /**
-   * 3D 動物森友會動物島民（支援觸碰互動跳躍與浮動表情！）
+   * 3D 園區動物導覽員（支援觸碰互動跳躍與浮動表情！）
    */
   function buildVillager3D(npc) {
     const root = new THREE.Group();
@@ -471,21 +471,33 @@ window.TreeValley = window.TreeValley || {};
       muzzle.position.set(0, -0.13, 0.25);
       headGroup.add(muzzle);
     } else if (npc.id === "npc-owl") {
+      // 台灣領角鴞館長造型：心形淺色羽盤、耳羽簇、森林綠館長帽與探險領巾
       for (const sx of [-0.18, 0.18]) {
-        const disc = makeSphere(0.22, 0xfff8e1);
+        const disc = makeSphere(0.21, 0xfff8e1);
         disc.receiveShadow = false;
-        disc.scale.set(1, 1, 0.45);
+        disc.scale.set(1, 1, 0.42);
         disc.position.set(sx, 0.02, 0.38);
-        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.024, 8, 18), mat(0xd99b18, 0.3));
-        rim.position.set(sx, 0.02, 0.48);
-        headGroup.add(disc, rim);
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 6), mat(col));
+        tuft.position.set(sx * 1.95, 0.44, -0.02);
+        tuft.rotation.z = -sx * 1.4;
+        headGroup.add(disc, tuft);
       }
+      const cap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.46, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5),
+        mat(0x2a9d8f, 0.55)
+      );
+      cap.castShadow = false;
+      cap.position.set(0, 0.18, -0.02);
+      const brim = makeBox(0.46, 0.05, 0.24, 0x21867a, 0.55);
+      brim.position.set(0, 0.22, 0.38);
       const beak = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.18, 6), mat(0xf7b838));
       beak.rotation.x = Math.PI / 2;
       beak.position.set(0, -0.07, 0.52);
-      const bow = makeBox(0.28, 0.11, 0.08, 0xe63946);
-      bow.position.set(0, -0.45, 0.36);
-      headGroup.add(beak, bow);
+      const scarf = makeCyl(0.35, 0.37, 0.12, 0xf4a261, 0.65);
+      scarf.position.set(0, -0.46, 0.02);
+      const scarfKnot = makeSphere(0.08, 0xe76f51, 0.6);
+      scarfKnot.position.set(0.08, -0.49, 0.36);
+      headGroup.add(cap, brim, beak, scarf, scarfKnot);
     } else if (npc.id === "npc-capy") {
       const brim = makeCyl(0.58, 0.62, 0.07, 0xe8b84b);
       brim.castShadow = false;

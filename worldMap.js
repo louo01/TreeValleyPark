@@ -65,7 +65,7 @@ window.TreeValley = window.TreeValley || {};
     RESTAURANT_RECT
   ];
 
-  // 可互動挖掘的動森星形化石彩蛋點
+  // 可互動挖掘的考古化石彩蛋點
   const FOSSIL_SPOTS = [
     {
       id: "fossil-1",

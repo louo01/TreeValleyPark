@@ -1,16 +1,16 @@
 :root {
-  --ac-cream: #fffdf4;
-  --ac-cream-dark: #f4edd6;
-  --ac-wood: #b98954;
-  --ac-wood-border: #8c6239;
-  --ac-green: #4fb872;
-  --ac-green-dark: #359154;
-  --ac-teal: #4ab8b2;
-  --ac-amber: #f7b838;
-  --ac-coral: #f27a66;
-  --ac-text: #564536;
-  --ac-text-soft: #7e6b58;
-  --ac-shadow: 0 10px 28px rgba(72, 54, 34, 0.22);
+  --tv-cream: #fffdf4;
+  --tv-cream-dark: #f4edd6;
+  --tv-wood: #b98954;
+  --tv-wood-border: #8c6239;
+  --tv-green: #4fb872;
+  --tv-green-dark: #359154;
+  --tv-teal: #4ab8b2;
+  --tv-amber: #f7b838;
+  --tv-coral: #f27a66;
+  --tv-text: #564536;
+  --tv-text-soft: #7e6b58;
+  --tv-shadow: 0 10px 28px rgba(72, 54, 34, 0.22);
   --font-main: "Zen Maru Gothic", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
 }
 
@@ -30,7 +30,7 @@ html, body {
   overscroll-behavior: none;
   touch-action: none;
   font-family: var(--font-main);
-  color: var(--ac-text);
+  color: var(--tv-text);
   background: #8fd182;
 }
 
@@ -64,7 +64,7 @@ html, body {
   z-index: 20;
 }
 
-.hud-pill, .ac-btn {
+.hud-pill, .tv-btn {
   pointer-events: auto;
 }
 
@@ -88,14 +88,14 @@ html, body {
 .badge-sub {
   font-size: 11px;
   font-weight: 700;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   letter-spacing: 0.04em;
 }
 
 .badge-title {
   font-size: 16px;
   font-weight: 900;
-  color: var(--ac-text);
+  color: var(--tv-text);
 }
 
 .hud-actions {
@@ -106,8 +106,8 @@ html, body {
   justify-content: flex-end;
 }
 
-/* Animal Crossing Tactile Buttons */
-.ac-btn {
+/* Tactile Pill Buttons */
+.tv-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -118,59 +118,59 @@ html, body {
   font-family: var(--font-main);
   font-size: 14px;
   font-weight: 800;
-  color: var(--ac-text);
-  background: var(--ac-cream);
+  color: var(--tv-text);
+  background: var(--tv-cream);
   border: 3px solid #e7d9b5;
   box-shadow: 0 4px 0 #d5c295, 0 6px 14px rgba(72, 54, 34, 0.16);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
 }
 
-.ac-btn:hover {
+.tv-btn:hover {
   transform: translateY(-2px);
   background: #ffffff;
 }
 
-.ac-btn:active {
+.tv-btn:active {
   transform: translateY(2px);
   box-shadow: 0 1px 0 #d5c295, 0 2px 6px rgba(72, 54, 34, 0.14);
 }
 
-.ac-btn.icon-only {
+.tv-btn.icon-only {
   width: 44px;
   height: 44px;
   padding: 0;
   font-size: 18px;
 }
 
-.ac-btn.primary {
-  background: var(--ac-green);
+.tv-btn.primary {
+  background: var(--tv-green);
   border-color: #8ee0a9;
   color: #fff;
-  box-shadow: 0 4px 0 var(--ac-green-dark), 0 6px 16px rgba(53, 145, 84, 0.3);
+  box-shadow: 0 4px 0 var(--tv-green-dark), 0 6px 16px rgba(53, 145, 84, 0.3);
 }
 
-.ac-btn.primary:hover {
+.tv-btn.primary:hover {
   background: #5bc67f;
 }
 
-.ac-btn.primary:active {
-  box-shadow: 0 1px 0 var(--ac-green-dark);
+.tv-btn.primary:active {
+  box-shadow: 0 1px 0 var(--tv-green-dark);
 }
 
-.ac-btn.accent {
-  background: var(--ac-amber);
+.tv-btn.accent {
+  background: var(--tv-amber);
   border-color: #ffe08d;
   color: #563b0d;
   box-shadow: 0 4px 0 #c98b18, 0 6px 14px rgba(201, 139, 24, 0.28);
 }
 
-.ac-btn.small {
+.tv-btn.small {
   padding: 7px 14px;
   font-size: 13px;
 }
 
-.nook-miles-pill {
+.tv-points-pill {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
@@ -185,13 +185,13 @@ html, body {
   box-shadow: 0 4px 12px rgba(34, 88, 52, 0.25);
 }
 
-.nook-btn {
+.tv-passport-btn {
   background: #e9fbf0;
   border-color: #84d9a2;
 }
 
 .stamp-counter {
-  background: var(--ac-amber);
+  background: var(--tv-amber);
   color: #563b0d;
   padding: 2px 9px;
   border-radius: 999px;
@@ -228,7 +228,7 @@ html, body {
   justify-content: space-between;
   font-size: 10px;
   font-weight: 700;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   margin-top: 5px;
   padding: 0 2px;
 }
@@ -245,7 +245,7 @@ html, body {
   padding: 8px 18px;
   font-size: 13px;
   font-weight: 900;
-  color: var(--ac-text);
+  color: var(--tv-text);
   box-shadow: 0 6px 16px rgba(72, 54, 34, 0.16);
   z-index: 22;
   white-space: nowrap;
@@ -266,7 +266,7 @@ html, body {
   border: 4px solid #e5d5ad;
   border-radius: 26px;
   padding: 14px 18px;
-  box-shadow: var(--ac-shadow);
+  box-shadow: var(--tv-shadow);
   z-index: 25;
   animation: popUp 0.24s cubic-bezier(0.22, 1.28, 0.36, 1);
 }
@@ -310,11 +310,11 @@ html, body {
 .live-stamp-status {
   font-size: 12px;
   font-weight: 800;
-  color: var(--ac-coral);
+  color: var(--tv-coral);
 }
 
 .live-stamp-status.collected {
-  color: var(--ac-green-dark);
+  color: var(--tv-green-dark);
 }
 
 .live-card-body {
@@ -328,7 +328,7 @@ html, body {
   width: 58px;
   height: 58px;
   border-radius: 18px;
-  background: var(--ac-cream-dark);
+  background: var(--tv-cream-dark);
   border: 2px solid #e2d1a7;
   display: flex;
   align-items: center;
@@ -340,13 +340,13 @@ html, body {
   font-size: 18px;
   font-weight: 900;
   margin-bottom: 4px;
-  color: var(--ac-text);
+  color: var(--tv-text);
 }
 
 .live-text-wrap p {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 .live-card-footer {
@@ -362,7 +362,7 @@ html, body {
 .key-hint {
   font-size: 12px;
   font-weight: 700;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 kbd {
@@ -414,7 +414,7 @@ kbd {
   border: 5px solid #eadbb5;
   border-radius: 34px;
   padding: 24px 28px 22px;
-  box-shadow: var(--ac-shadow);
+  box-shadow: var(--tv-shadow);
   min-height: 92px;
 }
 
@@ -422,11 +422,11 @@ kbd {
   font-size: 16px;
   line-height: 1.7;
   font-weight: 800;
-  color: var(--ac-text);
+  color: var(--tv-text);
   padding-right: 28px;
 }
 
-.ac-btn-triangle {
+.tv-btn-triangle {
   position: absolute;
   right: 18px;
   bottom: 12px;
@@ -444,12 +444,12 @@ kbd {
   justify-content: center;
 }
 
-.ac-btn-triangle span {
+.tv-btn-triangle span {
   display: inline-block;
-  animation: acBounce 0.85s infinite ease-in-out;
+  animation: tvBounce 0.85s infinite ease-in-out;
 }
 
-@keyframes acBounce {
+@keyframes tvBounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(4px); }
 }
@@ -470,7 +470,7 @@ kbd {
   border: 3px solid #e6d8b3;
   background: #fff;
   font-family: inherit;
-  color: var(--ac-text);
+  color: var(--tv-text);
   cursor: pointer;
   transition: transform 0.12s ease, border-color 0.12s ease;
 }
@@ -480,7 +480,7 @@ kbd {
 }
 
 .avatar-opt.active {
-  border-color: var(--ac-green);
+  border-color: var(--tv-green);
   background: #eefbf2;
   box-shadow: 0 3px 0 #8ad9a5;
 }
@@ -495,11 +495,11 @@ kbd {
 
 .avatar-opt small {
   font-size: 11px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
-/* Animal Crossing Clock & Reactions */
-#ac-clock-pill {
+/* Clock & Reactions */
+#tv-clock-pill {
   position: absolute;
   bottom: 16px;
   left: 16px;
@@ -516,13 +516,13 @@ kbd {
   font-size: 18px;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--ac-text);
+  color: var(--tv-text);
 }
 
 .clock-date {
   font-size: 11px;
   font-weight: 800;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 #reactions-bar {
@@ -556,15 +556,15 @@ kbd {
   background: #fff8da;
 }
 
-/* NookPhone Passport Frame */
-.nookphone-frame {
+/* Passport Card Frame */
+.passport-phone-frame {
   border-width: 7px;
   border-color: #9be0b5;
   border-radius: 36px;
   background: linear-gradient(180deg, #effcf4 0%, #fffdf4 24%);
 }
 
-.nookphone-statusbar {
+.passport-statusbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -577,7 +577,7 @@ kbd {
 }
 
 @media (hover: none) and (pointer: coarse), (max-width: 960px) {
-  #ac-clock-pill {
+  #tv-clock-pill {
     display: none;
   }
   #reactions-bar {
@@ -619,7 +619,7 @@ kbd {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--ac-cream);
+  background: var(--tv-cream);
   border: 3px solid #cbb98c;
   position: absolute;
   left: 50%;
@@ -628,11 +628,11 @@ kbd {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
 }
 
-.ac-action-circle {
+.tv-action-circle {
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: var(--ac-green);
+  background: var(--tv-green);
   border: 4px solid #fffdf4;
   color: #fff;
   display: none;
@@ -640,7 +640,7 @@ kbd {
   align-items: center;
   justify-content: center;
   pointer-events: auto;
-  box-shadow: 0 6px 0 var(--ac-green-dark), 0 8px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 0 var(--tv-green-dark), 0 8px 18px rgba(0, 0, 0, 0.22);
   cursor: pointer;
 }
 
@@ -656,7 +656,7 @@ kbd {
 }
 
 @media (hover: none) and (pointer: coarse), (max-width: 960px) {
-  #joystick-base, .ac-action-circle {
+  #joystick-base, .tv-action-circle {
     display: flex;
   }
   #minimap-box {
@@ -714,23 +714,23 @@ kbd {
   .hud-actions {
     gap: 5px;
   }
-  .nook-miles-pill {
+  .tv-points-pill {
     padding: 6px 9px;
     font-size: 12px;
     border-width: 2px;
   }
-  .ac-btn {
+  .tv-btn {
     padding: 6px 10px;
     font-size: 12px;
     border-width: 2.5px;
     gap: 5px;
   }
-  .ac-btn.icon-only {
+  .tv-btn.icon-only {
     width: 36px;
     height: 36px;
     font-size: 15px;
   }
-  .nook-btn .btn-label,
+  .tv-passport-btn .btn-label,
   .map-btn .btn-label {
     display: none;
   }
@@ -746,7 +746,7 @@ kbd {
     width: 36px;
     height: 36px;
   }
-  .ac-action-circle {
+  .tv-action-circle {
     width: 62px;
     height: 62px;
   }
@@ -772,7 +772,7 @@ kbd {
     font-size: 12.5px;
     line-height: 1.4;
   }
-  .ac-modal {
+  .tv-modal {
     padding: 16px 15px;
     border-radius: 22px;
     max-height: 90dvh;
@@ -816,12 +816,12 @@ kbd {
   display: none;
 }
 
-.ac-modal {
+.tv-modal {
   position: relative;
   width: min(680px, 100%);
   max-height: 90vh;
   max-height: 90dvh;
-  background: var(--ac-cream);
+  background: var(--tv-cream);
   border: 5px solid #e4d4aa;
   border-radius: 30px;
   padding: 24px 26px;
@@ -839,8 +839,8 @@ kbd {
   height: 36px;
   border-radius: 50%;
   border: 2px solid #dfd0a8;
-  background: var(--ac-cream-dark);
-  color: var(--ac-text);
+  background: var(--tv-cream-dark);
+  color: var(--tv-text);
   font-size: 16px;
   font-weight: 900;
   cursor: pointer;
@@ -853,7 +853,7 @@ kbd {
 .modal-ribbon {
   flex-shrink: 0;
   align-self: flex-start;
-  background: var(--ac-teal);
+  background: var(--tv-teal);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -874,7 +874,7 @@ kbd {
   width: 68px;
   height: 68px;
   border-radius: 22px;
-  background: var(--ac-cream-dark);
+  background: var(--tv-cream-dark);
   border: 3px solid #dfd0a8;
   display: flex;
   align-items: center;
@@ -891,7 +891,7 @@ kbd {
 .modal-subtitle {
   font-size: 13px;
   font-weight: 700;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   margin-top: 2px;
 }
 
@@ -916,7 +916,7 @@ kbd {
   font-size: 14px;
   font-weight: 900;
   margin-bottom: 5px;
-  color: var(--ac-green-dark);
+  color: var(--tv-green-dark);
 }
 
 .info-block p {
@@ -987,7 +987,7 @@ kbd {
   padding: 6px 13px;
   border-radius: 999px;
   background: #f0e8d0;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 .stamp-badge.done {
@@ -1011,7 +1011,7 @@ kbd {
   width: 56px;
   height: 56px;
   border-radius: 18px;
-  background: var(--ac-amber);
+  background: var(--tv-amber);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1027,8 +1027,8 @@ kbd {
 
 .tab-btn {
   border: 2px solid #e4d4aa;
-  background: var(--ac-cream-dark);
-  color: var(--ac-text);
+  background: var(--tv-cream-dark);
+  color: var(--tv-text);
   border-radius: 999px;
   padding: 6px 13px;
   font-family: inherit;
@@ -1038,8 +1038,8 @@ kbd {
 }
 
 .tab-btn.active {
-  background: var(--ac-green);
-  border-color: var(--ac-green-dark);
+  background: var(--tv-green);
+  border-color: var(--tv-green-dark);
   color: #fff;
 }
 
@@ -1088,11 +1088,11 @@ kbd {
   padding: 2px 8px;
   border-radius: 999px;
   background: #eee4ca;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 .stamp-card.collected .stamp-mark {
-  background: var(--ac-green);
+  background: var(--tv-green);
   color: #fff;
 }
 
@@ -1103,7 +1103,7 @@ kbd {
 
 .stamp-card p {
   font-size: 12px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   line-height: 1.45;
 }
 
@@ -1116,7 +1116,7 @@ kbd {
 /* Teleport */
 .teleport-tip {
   font-size: 14px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   margin: 6px 0 14px;
 }
 
@@ -1142,7 +1142,7 @@ kbd {
   border: 3px solid #e4d4aa;
   background: #fff;
   font-family: inherit;
-  color: var(--ac-text);
+  color: var(--tv-text);
   cursor: pointer;
   text-align: left;
   transition: transform 0.12s ease, border-color 0.12s ease;
@@ -1150,7 +1150,7 @@ kbd {
 
 .teleport-card:hover {
   transform: translateY(-2px);
-  border-color: var(--ac-green);
+  border-color: var(--tv-green);
   background: #f5fcf7;
 }
 
@@ -1165,7 +1165,7 @@ kbd {
 
 .teleport-card small {
   font-size: 12px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 /* Welcome */
@@ -1184,7 +1184,7 @@ kbd {
 .welcome-banner h1 {
   font-size: 24px;
   font-weight: 900;
-  color: var(--ac-green-dark);
+  color: var(--tv-green-dark);
 }
 
 .welcome-leaf {
@@ -1194,7 +1194,7 @@ kbd {
 .welcome-lead {
   font-size: 14px;
   line-height: 1.65;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 .welcome-highlights {
@@ -1225,7 +1225,7 @@ kbd {
 
 .hl-item small {
   font-size: 12px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
 }
 
 .controls-guide {
@@ -1233,7 +1233,7 @@ kbd {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px 16px;
-  background: var(--ac-cream-dark);
+  background: var(--tv-cream-dark);
   border-radius: 14px;
   padding: 9px 12px;
   font-size: 12px;
@@ -1247,7 +1247,7 @@ kbd {
 
 .welcome-disclaimer {
   font-size: 11px;
-  color: var(--ac-text-soft);
+  color: var(--tv-text-soft);
   line-height: 1.4;
   margin-top: -2px;
 }
@@ -1258,14 +1258,14 @@ kbd {
   top: 76px;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--ac-amber);
+  background: var(--tv-amber);
   color: #563b0d;
   border: 3px solid #fffdf4;
   border-radius: 999px;
   padding: 10px 22px;
   font-size: 15px;
   font-weight: 900;
-  box-shadow: var(--ac-shadow);
+  box-shadow: var(--tv-shadow);
   z-index: 45;
   animation: popUp 0.25s ease;
 }
@@ -1285,7 +1285,7 @@ kbd {
   }
 }
 
-.ac-modal {
+.tv-modal {
   animation: modalIn 0.22s cubic-bezier(0.22, 1.28, 0.36, 1);
 }
 
@@ -1314,11 +1314,11 @@ kbd {
   .badge-title {
     font-size: 13px;
   }
-  .ac-btn {
+  .tv-btn {
     padding: 5px 10px;
     font-size: 12px;
   }
-  .ac-btn.icon-only {
+  .tv-btn.icon-only {
     width: 34px;
     height: 34px;
     font-size: 14px;
@@ -1336,7 +1336,7 @@ kbd {
     width: 32px;
     height: 32px;
   }
-  .ac-action-circle {
+  .tv-action-circle {
     width: 56px;
     height: 56px;
   }

@@ -2,7 +2,7 @@ window.TreeValley = window.TreeValley || {};
 
 (() => {
   /**
-   * 動物森友會風格高飽和暖彩程序化紋理產生器
+   * 高飽和暖彩程序化紋理產生器
    */
   function makeCanvas(w, h) {
     const c = document.createElement("canvas");
@@ -11,7 +11,7 @@ window.TreeValley = window.TreeValley || {};
     return c;
   }
 
-  function createACGrassTexture() {
+  function createGrassTexture() {
     const c = makeCanvas(256, 256);
     const ctx = c.getContext("2d");
     // 更濃郁飽滿的森林翠綠草地（襯托主角與建築）
@@ -131,7 +131,7 @@ window.TreeValley = window.TreeValley || {};
   }
 
   window.TreeValley.Textures3D = {
-    createACGrassTexture,
+    createGrassTexture,
     createStonePathTexture,
     createBrickTexture,
     createWoodTexture,

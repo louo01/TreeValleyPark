@@ -12,8 +12,8 @@
     World3DRenderer
   } = window.TreeValley;
 
-  const STORAGE_KEY = "treevalley_ac_stamps_v1";
-  const BONUS_KEY = "treevalley_ac_bonus_v1";
+  const STORAGE_KEY = "treevalley_stamps_v1";
+  const BONUS_KEY = "treevalley_bonus_v1";
 
 class TreeValleyGame {
   constructor() {
@@ -39,7 +39,7 @@ class TreeValleyGame {
       npcs: NPCS,
       stamps: this.loadStamps(),
       dugFossils: new Set(),
-      bonusMiles: this.loadBonusMiles(),
+      bonusPoints: this.loadBonusPoints(),
       balloon: { x: 260, y: 960, popped: false },
       activeFacility: null,
       nearbyNpc: null,
@@ -76,10 +76,10 @@ class TreeValleyGame {
     this.elZoneIcon = document.getElementById("zone-icon");
     this.elZoneName = document.getElementById("zone-name");
     this.elStampCounter = document.getElementById("stamp-counter");
-    this.elMilesCounter = document.getElementById("miles-counter");
+    this.elPointsCounter = document.getElementById("miles-counter");
     this.elClockTime = document.getElementById("clock-time");
     this.elClockDate = document.getElementById("clock-date");
-    this.elNookTime = document.getElementById("nook-phone-time");
+    this.elPassportTime = document.getElementById("passport-phone-time");
 
     this.elLiveCard = document.getElementById("live-intro-card");
     this.elApproachPill = document.getElementById("approach-pill");
@@ -166,7 +166,7 @@ class TreeValleyGame {
       };
     });
 
-    // 動森表情動作列
+    // 表情動作列
     document.getElementById("reactions-bar").addEventListener("click", (e) => {
       const btn = e.target.closest(".react-btn");
       if (!btn) return;
@@ -412,7 +412,7 @@ class TreeValleyGame {
       return;
     }
 
-    // 檢查是否站在星形化石裂縫旁
+    // 檢查是否站在考古化石點旁
     for (const spot of FOSSIL_SPOTS) {
       if (!this.state.dugFossils.has(spot.id) && Math.hypot(this.state.player.x - spot.x, this.state.player.y - spot.y) < 46) {
         this.digFossil(spot);
@@ -425,7 +425,7 @@ class TreeValleyGame {
     }
   }
 
-  loadBonusMiles() {
+  loadBonusPoints() {
     try {
       return Number(localStorage.getItem(BONUS_KEY) || 0);
     } catch {
@@ -433,9 +433,9 @@ class TreeValleyGame {
     }
   }
 
-  saveBonusMiles() {
+  saveBonusPoints() {
     try {
-      localStorage.setItem(BONUS_KEY, String(this.state.bonusMiles));
+      localStorage.setItem(BONUS_KEY, String(this.state.bonusPoints));
     } catch {
       // ignore
     }
@@ -453,8 +453,8 @@ class TreeValleyGame {
 
   digFossil(spot) {
     this.state.dugFossils.add(spot.id);
-    this.state.bonusMiles += 50;
-    this.saveBonusMiles();
+    this.state.bonusPoints += 50;
+    this.saveBonusPoints();
     this.updateStampCounter();
     sound.playStamp();
     this.spawnCelebrationParticles(spot.x, spot.y);
@@ -464,12 +464,12 @@ class TreeValleyGame {
   popBalloon() {
     if (!this.state.balloon || this.state.balloon.popped) return;
     this.state.balloon.popped = true;
-    this.state.bonusMiles += 50;
-    this.saveBonusMiles();
+    this.state.bonusPoints += 50;
+    this.saveBonusPoints();
     this.updateStampCounter();
     sound.playStamp();
     this.spawnCelebrationParticles(this.state.balloon.x, this.state.balloon.y);
-    this.showToast("🎈 啪！打破空中禮物氣球！獲得樹谷小驚喜 & 樹谷積分 +50 分！");
+    this.showToast("🎈 啪！打破空中驚喜熱氣球！獲得樹谷小驚喜 & 樹谷積分 +50 分！");
     setTimeout(() => {
       if (this.state.balloon) {
         this.state.balloon = { x: -120, y: 940, popped: false };
@@ -485,7 +485,7 @@ class TreeValleyGame {
     const dateStr = `${now.getMonth() + 1}月${now.getDate()}日 ${days[now.getDay()]} ☀️ 台南樹谷`;
     if (this.elClockTime) this.elClockTime.textContent = `${hh}:${mm}`;
     if (this.elClockDate) this.elClockDate.textContent = dateStr;
-    if (this.elNookTime) this.elNookTime.textContent = `${hh}:${mm}`;
+    if (this.elPassportTime) this.elPassportTime.textContent = `${hh}:${mm}`;
   }
 
   startNpcDialogue(npc) {
@@ -641,9 +641,9 @@ class TreeValleyGame {
 
   updateStampCounter() {
     this.elStampCounter.textContent = `${this.state.stamps.size} / ${FACILITIES.length}`;
-    if (this.elMilesCounter) {
-      const total = this.state.stamps.size * 200 + this.state.bonusMiles;
-      this.elMilesCounter.textContent = `${total} 分`;
+    if (this.elPointsCounter) {
+      const total = this.state.stamps.size * 200 + this.state.bonusPoints;
+      this.elPointsCounter.textContent = `${total} 分`;
     }
   }
 
@@ -839,7 +839,7 @@ class TreeValleyGame {
       this.state.player.y = resolved.y;
       sound.playStep();
 
-      // 動森走路時腳邊冒出柔和草地小塵埃
+      // 走路時腳邊冒出柔和草地小塵埃
       const nowMs = performance.now();
       if (!this.lastDustAt || nowMs - this.lastDustAt > 190) {
         this.lastDustAt = nowMs;
@@ -902,7 +902,7 @@ class TreeValleyGame {
       if (dist < 105) {
         nearNpc = npc;
       }
-      // 當小學生走到/碰到其他動物角色身旁（dist < 52px）立刻觸發動森可愛互動反應！
+      // 當小學生走到/碰到其他動物角色身旁（dist < 52px）立刻觸發可愛互動反應！
       if (dist < 52) {
         const nowMs = performance.now();
         const lastAt = this.npcLastReact.get(npc.id) || 0;

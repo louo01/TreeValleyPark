@@ -1,7 +1,7 @@
 {
-  "name": "樹谷樂園大冒險｜台南樹谷園區 3D 探索遊戲",
+  "name": "樹谷樂園大冒險｜台南樹谷園區 3D 探索遊戲（非官方）",
   "short_name": "樹谷樂園大冒險",
-  "description": "3D 箱庭風格台南樹谷園區親子探索互動遊戲，支援電腦、平板與手機操作。",
+  "description": "非官方教育互動創作：3D 箱庭風格台南樹谷園區親子探索互動遊戲，支援電腦、平板與手機操作。",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#8fd182",

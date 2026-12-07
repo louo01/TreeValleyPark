@@ -35,7 +35,7 @@ window.TreeValley = window.TreeValley || {};
   }
 
   /**
-   * 動物森友會風格 3D 箱庭世界引擎 (Three.js)
+   * 樹谷樂園 3D 箱庭世界引擎 (Three.js)
    */
   class World3DRenderer {
     constructor(canvas, minimapCanvas) {
@@ -112,7 +112,7 @@ window.TreeValley = window.TreeValley || {};
     }
 
     buildSkyBackdrop() {
-      // 柔和的動森藍天白雲地平線氛圍環
+      // 柔和的藍天白雲地平線氛圍環
       const skyGeo = new THREE.SphereGeometry(120, 24, 16);
       const canvas = document.createElement("canvas");
       canvas.width = 16;
@@ -133,7 +133,7 @@ window.TreeValley = window.TreeValley || {};
     }
 
     buildTerrainAndPaths() {
-      const grassTex = Textures3D.createACGrassTexture();
+      const grassTex = Textures3D.createGrassTexture();
       const stoneTex = Textures3D.createStonePathTexture();
       const woodTex = Textures3D.createWoodTexture();
       const waterTex = Textures3D.createWaterTexture();
@@ -180,16 +180,19 @@ window.TreeValley = window.TreeValley || {};
       addPathSeg(420, 1380, 520, 1480, 64);
       addPathSeg(420, 1270, 295, 1270, 52);
 
-      // 入口圓形廣場 + 動森葉子徽章
+      // 入口圓形廣場 + 樹谷太陽徽章
       const plaza = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.3, 0.06, 32), pathMat);
       plaza.position.set(420 * S, 0.03, 1120 * S);
       plaza.receiveShadow = true;
       this.scene.add(plaza);
 
-      const leafDisc = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.07, 18), mat(0x58ba6d));
-      leafDisc.scale.set(1.3, 1, 0.9);
-      leafDisc.position.set(420 * S, 0.035, 1120 * S);
-      this.scene.add(leafDisc);
+      const emblemOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.065, 24), mat(0xfff8e1));
+      emblemOuter.position.set(420 * S, 0.034, 1120 * S);
+      const emblemInner = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.07, 24), mat(0x58ba6d));
+      emblemInner.position.set(420 * S, 0.036, 1120 * S);
+      const emblemCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.075, 18), mat(0xffd43b));
+      emblemCore.position.set(420 * S, 0.038, 1120 * S);
+      this.scene.add(emblemOuter, emblemInner, emblemCore);
 
       // 斑馬線
       for (let cx = 772; cx <= 828; cx += 14) {
@@ -247,17 +250,17 @@ window.TreeValley = window.TreeValley || {};
     }
 
     buildTreesAndFlowers() {
-      // 遠方地平線邊緣的森林背景樹群（營造動森無邊際森林氛圍）
+      // 遠方地平線邊緣的森林背景樹群（營造無邊際森林氛圍）
       const bgTreeGroup = new THREE.Group();
       for (let i = 0; i < 42; i++) {
         const tx = -8 + (i * 3.1);
-        this.createACTreeMesh(bgTreeGroup, tx, -2.5 - (i % 3) * 1.4, "oak", null, 1.1);
+        this.createTreeMesh(bgTreeGroup, tx, -2.5 - (i % 3) * 1.4, "oak", null, 1.1);
       }
       this.scene.add(bgTreeGroup);
 
       // 世界內樹木
       for (const t of TREES) {
-        this.createACTreeMesh(this.scene, t.x * S, t.y * S, t.kind, t.fruit, t.scale);
+        this.createTreeMesh(this.scene, t.x * S, t.y * S, t.kind, t.fruit, t.scale);
       }
 
       // 花叢
@@ -274,7 +277,7 @@ window.TreeValley = window.TreeValley || {};
       }
     }
 
-    createACTreeMesh(parent, x, z, kind, fruit, scale = 1) {
+    createTreeMesh(parent, x, z, kind, fruit, scale = 1) {
       const g = new THREE.Group();
       g.position.set(x, 0, z);
       g.scale.setScalar(scale);
@@ -292,7 +295,7 @@ window.TreeValley = window.TreeValley || {};
           ? [0xf8ce52, 0xe2a422]
           : [0x54c66e, 0x3ea357];
 
-      // 動物森友會標誌立體多層蓬鬆樹冠
+      // 立體多層圓潤蓬鬆樹冠
       for (const [cx, cy, cz, r, col] of [
         [0, 2.35, 0, 1.32, pal[1]],
         [-0.55, 2.0, 0.4, 0.92, pal[0]],
@@ -323,7 +326,7 @@ window.TreeValley = window.TreeValley || {};
       const brickTex = Textures3D.createBrickTexture();
       const woodTex = Textures3D.createWoodTexture();
 
-      // 1. 動森公告欄（附小黃鳥）+ 溫馨廣場露營營火與木頭長椅（呼應動森無人島氛圍！）
+      // 1. 園區木頭公告欄 + 溫馨廣場露營營火與木頭長椅
       const board = new THREE.Group();
       board.position.set(330 * S, 0, 1020 * S);
       addBox(board, 0.22, 1.2, 0.22, -0.8, 0.6, 0, 0x8a5a2b);
@@ -332,12 +335,10 @@ window.TreeValley = window.TreeValley || {};
       addBox(board, 1.9, 1.1, 0.25, 0, 1.5, 0.02, 0xf4e3c0);
       addBox(board, 0.6, 0.6, 0.04, -0.45, 1.55, 0.16, 0xfffdf4);
       addBox(board, 0.5, 0.5, 0.04, 0.42, 1.48, 0.16, 0xffd166);
-      const bird = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), mat(0xffd43b));
-      bird.position.set(0.65, 2.34, 0);
-      board.add(bird);
+      addBox(board, 2.35, 0.16, 0.34, 0, 2.24, 0, 0x58ba6d);
       this.scene.add(board);
 
-      // 廣場木長椅與動森露營營火＋木頭圓凳
+      // 廣場木長椅與露營營火＋木頭圓凳
       for (const [bx, bz] of [[342, 1168], [500, 1168], [670, 1445]]) {
         const bench = new THREE.Group();
         bench.position.set(bx * S, 0, bz * S);
@@ -348,7 +349,7 @@ window.TreeValley = window.TreeValley || {};
         this.scene.add(bench);
       }
 
-      // 廣場旁動森小營火＋木頭圓凳
+      // 廣場旁小營火＋木頭圓凳
       const camp = new THREE.Group();
       camp.position.set(540 * S, 0, 1230 * S);
       for (let a = 0; a < 5; a++) {
@@ -526,29 +527,37 @@ window.TreeValley = window.TreeValley || {};
         this.scene.add(lamp);
       }
 
-      // 動森可挖掘 3D 星形化石點
+      // 可挖掘 3D 考古小沙堆化石點
       for (const spot of FOSSIL_SPOTS) {
         const fg = new THREE.Group();
         fg.position.set(spot.x * S, 0.04, spot.y * S);
-        for (const a of [0.3, 1.35, 2.4]) {
-          const crack = addBox(fg, 0.55, 0.04, 0.09, 0, 0, 0, 0x8a683f);
-          crack.rotation.y = a;
-        }
+        const mound = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.52, 0.14, 14), mat(0xd8b279));
+        mound.position.y = 0.05;
+        const fossilBit = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.045, 6, 12), mat(0xfff8e7));
+        fossilBit.rotation.x = Math.PI / 2.6;
+        fossilBit.position.set(0.06, 0.11, 0.05);
+        const stake = addBox(fg, 0.05, 0.38, 0.05, -0.26, 0.2, -0.14, 0x8a5a2b);
+        const markerFlag = addBox(fg, 0.18, 0.12, 0.04, -0.17, 0.34, -0.14, 0xff9f1c);
+        fg.add(mound, fossilBit, stake, markerFlag);
         this.scene.add(fg);
         this.fossilMeshes.set(spot.id, fg);
       }
 
-      // 空中飄浮 3D 動森紅白禮物氣球
+      // 空中飄浮 3D 彩繪熱氣球
       const bal = new THREE.Group();
-      const box = addBox(bal, 0.72, 0.65, 0.72, 0, 0, 0, 0xfffdf4);
-      addBox(bal, 0.76, 0.16, 0.76, 0, 0, 0, 0xff5c5c);
-      addBox(bal, 0.16, 0.7, 0.76, 0, 0, 0, 0xff5c5c);
-      addBox(bal, 0.04, 0.9, 0.04, 0, 0.7, 0, 0x8a6845);
-      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.68, 16, 14), mat(0xff6b6b, 0.35));
-      sphere.scale.set(1, 1.18, 1);
-      sphere.position.y = 1.65;
+      addBox(bal, 0.58, 0.46, 0.58, 0, 0, 0, 0xb8824c);
+      addBox(bal, 0.64, 0.1, 0.64, 0, 0.24, 0, 0x8a5a2b);
+      for (const [rx, rz] of [[-0.24, -0.24], [0.24, -0.24], [-0.24, 0.24], [0.24, 0.24]]) {
+        addBox(bal, 0.04, 0.72, 0.04, rx, 0.6, rz, 0xe2d5be);
+      }
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.76, 16, 14), mat(0x4cc9f0, 0.35));
+      sphere.scale.set(1, 1.16, 1);
+      sphere.position.y = 1.68;
       sphere.castShadow = true;
-      bal.add(sphere);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.09, 8, 20), mat(0xffd43b, 0.35));
+      band.rotation.x = Math.PI / 2;
+      band.position.y = 1.68;
+      bal.add(sphere, band);
       bal.position.set(260 * S, 3.2, 960 * S);
       this.scene.add(bal);
       this.animatedProps.balloon = bal;
@@ -1790,7 +1799,7 @@ window.TreeValley = window.TreeValley || {};
         ud.armR.rotation.x = swing * 0.55;
       }
 
-      // 動物森友會經典 ~26° 矮視角攝影機：清楚看見主角正面五官、建築立面與遠方藍天地平線！
+      // ~26° 矮視角攝影機：清楚看見主角正面五官、建築立面與遠方藍天地平線！
       const camDestX = px;
       const camDestY = 7.6 + lift * 0.5;
       const camDestZ = pz + 12.6;

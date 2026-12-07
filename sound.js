@@ -29,7 +29,7 @@ window.TreeValley = window.TreeValley || {};
     startBgm() {
       if (!this.enabled || this.bgmTimer) return;
       this.ensureContext();
-      // 悠閒輕快的 Fmaj7 - G6 - Em7 - Am7 動森午後島嶼旋律
+      // 悠閒輕快的 Fmaj7 - G6 - Em7 - Am7 午後公園旋律
       const melody = [
         349.23, 440.0, 523.25, 659.25,
         392.0, 493.88, 587.33, 659.25,

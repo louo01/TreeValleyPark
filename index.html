@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#8fd182" />
-  <title>樹谷樂園大冒險｜台南樹谷園區小學生 3D 探索遊戲</title>
+  <title>樹谷樂園大冒險｜台南樹谷園區小學生 3D 探索遊戲（非官方教育創作）</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -30,31 +30,31 @@
       </div>
 
       <div class="hud-actions">
-        <div class="nook-miles-pill" title="樹谷探索積分">
+        <div class="tv-points-pill" title="樹谷探索積分">
           <span>🍃</span>
           <span id="miles-counter">0 分</span>
         </div>
 
-        <button class="ac-btn nook-btn" id="btn-passport" title="打開樹谷探索護照 (Tab)">
+        <button class="tv-btn tv-passport-btn" id="btn-passport" title="打開樹谷探索護照 (Tab)">
           <span class="btn-emoji">📱</span>
           <span class="btn-label">探索護照</span>
           <span class="stamp-counter" id="stamp-counter">0 / 21</span>
         </button>
 
-        <button class="ac-btn map-btn" id="btn-teleport" title="快速傳送地圖 (M)">
+        <button class="tv-btn map-btn" id="btn-teleport" title="快速傳送地圖 (M)">
           <span class="btn-emoji">🗺️</span>
           <span class="btn-label">園區傳送</span>
         </button>
 
-        <button class="ac-btn icon-only" id="btn-avatar" title="切換男生／女生造型">
+        <button class="tv-btn icon-only" id="btn-avatar" title="切換男生／女生造型">
           <span>👕</span>
         </button>
 
-        <button class="ac-btn icon-only" id="btn-sound" title="音效與島嶼音樂開關">
+        <button class="tv-btn icon-only" id="btn-sound" title="音效與園區音樂開關">
           <span id="sound-icon">🔊</span>
         </button>
 
-        <button class="ac-btn icon-only" id="btn-help" title="操作說明">
+        <button class="tv-btn icon-only" id="btn-help" title="操作說明">
           <span>❓</span>
         </button>
       </div>
@@ -88,24 +88,24 @@
       </div>
       <div class="live-card-footer">
         <span class="key-hint" id="live-hint">按 <kbd>空白鍵</kbd> 或點擊體驗領取印章</span>
-        <button class="ac-btn primary small" id="btn-live-explore">
+        <button class="tv-btn primary small" id="btn-live-explore">
           <span>放大介紹 &amp; 體驗</span>
           <span>➜</span>
         </button>
       </div>
     </section>
 
-    <!-- NPC Quick Dialogue Bubble (Animal Crossing Signature Style) -->
+    <!-- NPC Quick Dialogue Bubble -->
     <section id="npc-dialogue" class="hidden">
       <div class="npc-nameplate" id="npc-nameplate">博學小梟館長</div>
       <div class="npc-bubble">
         <p id="npc-text"></p>
-        <button class="ac-btn-triangle" id="btn-npc-next" aria-label="下一句"><span>▼</span></button>
+        <button class="tv-btn-triangle" id="btn-npc-next" aria-label="下一句"><span>▼</span></button>
       </div>
     </section>
 
-    <!-- Animal Crossing Bottom-Left Clock & Reactions Bar -->
-    <div id="ac-clock-pill" aria-label="島嶼時間與天氣">
+    <!-- Bottom-Left Clock & Reactions Bar -->
+    <div id="tv-clock-pill" aria-label="園區時間與天氣">
       <div class="clock-time" id="clock-time">21:42</div>
       <div class="clock-date" id="clock-date">12月5日 週六 ☀️ 台南樹谷</div>
     </div>
@@ -122,7 +122,7 @@
       <div id="joystick-base" aria-label="方向控制">
         <div id="joystick-knob"></div>
       </div>
-      <button id="btn-mobile-action" class="ac-action-circle" title="探索設施 / 對話">
+      <button id="btn-mobile-action" class="tv-action-circle" title="探索設施 / 對話">
         <span class="action-big">A</span>
         <span class="action-label">探索</span>
       </button>
@@ -130,7 +130,7 @@
 
     <!-- Detail Facility Modal (Deep Kid-Friendly Intro + Mini Interactive Action + Stamp) -->
     <div id="facility-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-      <div class="ac-modal facility-sheet">
+      <div class="tv-modal facility-sheet">
         <button class="modal-close" id="btn-close-facility" aria-label="關閉">✕</button>
         <div class="modal-ribbon" id="modal-ribbon">樹谷生活科學館</div>
         <div class="modal-hero">
@@ -156,23 +156,23 @@
             <h3>🎮 現場小體驗</h3>
             <p id="interactive-prompt"></p>
             <div class="interactive-result hidden" id="interactive-result"></div>
-            <button class="ac-btn accent" id="btn-do-interactive">立即體驗！</button>
+            <button class="tv-btn accent" id="btn-do-interactive">立即體驗！</button>
           </div>
         </div>
 
         <div class="modal-footer">
           <div class="stamp-badge" id="modal-stamp-badge">尚未蓋章</div>
-          <button class="ac-btn primary" id="btn-collect-stamp">蓋上探索印章！</button>
+          <button class="tv-btn primary" id="btn-collect-stamp">蓋上探索印章！</button>
         </div>
       </div>
     </div>
 
     <!-- Passport / Collection Modal -->
     <div id="passport-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-      <div class="ac-modal passport-sheet nookphone-frame">
-        <div class="nookphone-statusbar">
-          <span>📶 樹谷園區網路</span>
-          <span id="nook-phone-time">21:42</span>
+      <div class="tv-modal passport-sheet passport-phone-frame">
+        <div class="passport-statusbar">
+          <span>🧭 探索護照系統</span>
+          <span id="passport-phone-time">21:42</span>
           <span>🔋 100%</span>
         </div>
         <button class="modal-close" id="btn-close-passport" aria-label="關閉">✕</button>
@@ -198,7 +198,7 @@
 
     <!-- Teleport / Quick Map Modal -->
     <div id="teleport-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-      <div class="ac-modal teleport-sheet">
+      <div class="tv-modal teleport-sheet">
         <button class="modal-close" id="btn-close-teleport" aria-label="關閉">✕</button>
         <h2>🗺️ 樹谷園區快速導覽傳送</h2>
         <p class="teleport-tip">想先去哪裡探險？點一下就能馬上出發，也可以直接在地圖上慢慢散步喔！</p>
@@ -229,7 +229,7 @@
 
     <!-- Welcome / Help Modal -->
     <div id="welcome-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-      <div class="ac-modal welcome-sheet">
+      <div class="tv-modal welcome-sheet">
         <div class="welcome-banner">
           <span class="welcome-leaf">🍃</span>
           <h1>歡迎來到《樹谷樂園大冒險》！</h1>
@@ -282,7 +282,7 @@
           <span>⎵ <strong>空白鍵 / 右下「探索」鈕</strong> 體驗蓋章</span>
         </div>
 
-        <button class="ac-btn primary big-start" id="btn-start-game">出發探索樹谷園區！ 🎒</button>
+        <button class="tv-btn primary big-start" id="btn-start-game">出發探索樹谷園區！ 🎒</button>
         <p class="welcome-disclaimer">※ 本作為非官方教育體驗創作，園區實際開放時間與展覽資訊請以台南樹谷園區官方公告為準。</p>
       </div>
     </div>

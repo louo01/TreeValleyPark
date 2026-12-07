@@ -47,27 +47,82 @@ window.TreeValley = window.TreeValley || {};
   }
 
   function createStonePathTexture() {
-    const c = makeCanvas(128, 128);
+    const c = makeCanvas(256, 256);
     const ctx = c.getContext("2d");
-    // 溫潤陶土暖沙石板路（和主角的白色/鮮豔服裝形成高對比！）
-    ctx.fillStyle = "#c9a673";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.strokeStyle = "#b08b55";
-    ctx.lineWidth = 3;
-    for (let y = 8; y < 128; y += 32) {
-      const off = (y / 32) % 2 ? 16 : 0;
-      for (let x = 8 - off; x < 128; x += 36) {
+    // 細緻暖沙色公園石板鋪面（不規則交錯磚塊，配合 UV 世界比例縮放不變形）
+    ctx.fillStyle = "#cfc3a6";
+    ctx.fillRect(0, 0, 256, 256);
+
+    const rows = 4;
+    const cols = 4;
+    const cellW = 256 / cols;
+    const cellH = 256 / rows;
+    const tones = ["#ebe1ca", "#e4d8bd", "#dfd1b2", "#efe6d2"];
+
+    for (let r = 0; r < rows; r++) {
+      const shift = (r % 2) * (cellW * 0.5);
+      for (let col = -1; col <= cols; col++) {
+        const px = col * cellW + shift + 3;
+        const py = r * cellH + 3;
+        const pw = cellW - 6;
+        const ph = cellH - 6;
+        ctx.fillStyle = tones[(r * 3 + col + 4) % tones.length];
         ctx.beginPath();
-        ctx.roundRect(x, y, 28, 22, 7);
-        ctx.fillStyle = (x + y) % 3 === 0 ? "#dec08e" : "#d1af7a";
+        ctx.roundRect(px, py, pw, ph, 8);
         ctx.fill();
+        ctx.strokeStyle = "rgba(168, 148, 114, 0.45)";
+        ctx.lineWidth = 2;
         ctx.stroke();
       }
+    }
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1, 1);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createAsphaltTexture() {
+    const c = makeCanvas(256, 256);
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#5c6570";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 240; i++) {
+      const x = (i * 79 + 17) % 256;
+      const y = (i * 131 + 29) % 256;
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255, 255, 255, 0.06)" : "rgba(30, 36, 42, 0.08)";
+      ctx.fillRect(x, y, 2, 2);
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(3, 3);
+    tex.repeat.set(1, 1);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
+  function createBikePathTexture() {
+    const c = makeCanvas(256, 256);
+    const ctx = c.getContext("2d");
+    // 溫潤陶紅磚色園區自行車道鋪面
+    ctx.fillStyle = "#c97b63";
+    ctx.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 160; i++) {
+      const x = (i * 71 + 11) % 256;
+      const y = (i * 119 + 23) % 256;
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255, 238, 224, 0.1)" : "rgba(130, 62, 44, 0.09)";
+      ctx.fillRect(x, y, 3, 2);
+    }
+    // 兩側淡淡乳白邊線
+    ctx.fillStyle = "rgba(255, 250, 238, 0.72)";
+    ctx.fillRect(0, 10, 256, 8);
+    ctx.fillRect(0, 238, 256, 8);
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(1, 1);
     tex.encoding = THREE.sRGBEncoding;
     return tex;
   }
@@ -174,6 +229,8 @@ window.TreeValley = window.TreeValley || {};
     createGrassTexture,
     createMeadowTexture,
     createStonePathTexture,
+    createAsphaltTexture,
+    createBikePathTexture,
     createBrickTexture,
     createWoodTexture,
     createWaterTexture

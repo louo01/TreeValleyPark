@@ -5,14 +5,14 @@
 window.TreeValley = window.TreeValley || {};
 
 const ZONE_META = {
-  entrance: { name: "中心路 × 中心東路廣場", icon: "🌳", spawn: { x: 1300, y: 1080 } },
+  entrance: { name: "中心路 × 中心東路廣場", icon: "🌳", spawn: { x: 1535, y: 1245 } },
   museum: { name: "樹谷生活科學館", icon: "🏛️", spawn: { x: 1970, y: 780 } },
   grassland: { name: "樹谷草原（大草皮）", icon: "🪁", spawn: { x: 2920, y: 470 } },
   farm: { name: "樹谷農場", icon: "🦙", spawn: { x: 2580, y: 1125 } },
   adventure: { name: "樹谷探索教育冒險體驗場", icon: "🧗", spawn: { x: 1920, y: 1715 } },
   windvalley: { name: "風之谷生態園區（曼陀林湖）", icon: "🦢", spawn: { x: 560, y: 1930 } },
   treevalley: { name: "樹之谷生態園區（瘦砂湖）", icon: "🏡", spawn: { x: 3745, y: 1925 } },
-  park: { name: "樹谷園區生態休閒區", icon: "🍃", spawn: { x: 1300, y: 1080 } }
+  park: { name: "樹谷園區生態休閒區", icon: "🍃", spawn: { x: 1535, y: 1245 } }
 };
 
 const FACILITIES = [
@@ -517,8 +517,8 @@ const NPCS = [
     id: "npc-guide",
     name: "西西領航員",
     role: "中心路服務中心・園區導覽員",
-    x: 1245,
-    y: 1030,
+    x: 1595,
+    y: 1245,
     color: "#f29d38",
     shirt: "#3fb984",
     accent: "#f7b838",

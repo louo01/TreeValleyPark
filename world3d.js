@@ -141,8 +141,30 @@ window.TreeValley = window.TreeValley || {};
     buildTerrainAndPaths() {
       const grassTex = Textures3D.createGrassTexture();
       const stoneTex = Textures3D.createStonePathTexture();
+      const asphaltTex = Textures3D.createAsphaltTexture();
+      const bikeTex = Textures3D.createBikePathTexture();
       const woodTex = Textures3D.createWoodTexture();
       const waterTex = Textures3D.createWaterTexture();
+
+      // 共用世界單位 UV 貼圖輔助（依長度/寬度自動鋪排，消除長路徑石板或柏油拉伸變形）
+      const tileTopUV = (geom, tileU, tileV, spanX, spanZ) => {
+        const pos = geom.attributes.position;
+        const norm = geom.attributes.normal;
+        const uv = geom.attributes.uv;
+        for (let i = 0; i < pos.count; i++) {
+          if (norm.getY(i) > 0.9) {
+            uv.setXY(i, (pos.getX(i) + spanX * 0.5) / tileU, (pos.getZ(i) + spanZ * 0.5) / tileV);
+          }
+        }
+        uv.needsUpdate = true;
+        return geom;
+      };
+
+      const createCapMesh = (h, r, material, tileU, tileV, segs = 22) => {
+        const geom = new THREE.CylinderGeometry(r, r, h, segs);
+        if (tileU && tileV) tileTopUV(geom, tileU, tileV, r * 2, r * 2);
+        return new THREE.Mesh(geom, material);
+      };
 
       // 廣闊無邊際感草地（延伸到遠方地平線）
       const ground = new THREE.Mesh(
@@ -154,44 +176,6 @@ window.TreeValley = window.TreeValley || {};
       ground.receiveShadow = true;
       this.scene.add(ground);
 
-      // 乾淨正交棋盤石板步道
-      const pathMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.85 });
-      const addPathSeg = (x1, y1, x2, y2, wPx = 80) => {
-        const dx = (x2 - x1) * S;
-        const dz = (y2 - y1) * S;
-        const len = Math.hypot(dx, dz) + wPx * S * 0.85;
-        const w = wPx * S;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.05, w), pathMat);
-        m.position.set(((x1 + x2) * 0.5) * S, 0.025, ((y1 + y2) * 0.5) * S);
-        m.rotation.y = -Math.atan2(dz, dx);
-        m.receiveShadow = true;
-        this.scene.add(m);
-      };
-
-      // 中心東路（南北向雙線柏油幹道 x=1380）與 中心路（東西向柏油路 y=1120），完全對照真實園區路網
-      const roadMat = mat(0x5b636a, 0.9);
-      const addRoadSeg = (x1, y1, x2, y2, wPx = 110) => {
-        const dx = (x2 - x1) * S;
-        const dz = (y2 - y1) * S;
-        const len = Math.hypot(dx, dz) + wPx * S * 0.4;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, wPx * S), roadMat);
-        m.position.set(((x1 + x2) * 0.5) * S, 0.02, ((y1 + y2) * 0.5) * S);
-        m.rotation.y = -Math.atan2(dz, dx);
-        m.receiveShadow = true;
-        this.scene.add(m);
-      };
-      addRoadSeg(1380, 60, 1380, 1520, 118); // 中心東路（分隔西側中心路8號與東側科學館/草原/農場）
-      addRoadSeg(740, 1120, 2120, 1120, 108); // 中心路
-      // 道路白色虛線中線
-      for (let ry = 120; ry <= 1460; ry += 75) {
-        if (Math.abs(ry - 1120) < 70) continue;
-        addBox(this.scene, 0.16, 0.045, 1.4, 1380 * S, 0.024, ry * S, 0xf8f9fa);
-      }
-      for (let rx = 780; rx <= 2060; rx += 75) {
-        if (Math.abs(rx - 1380) < 70) continue;
-        addBox(this.scene, 1.4, 0.045, 0.16, rx * S, 0.024, 1120 * S, 0xf8f9fa);
-      }
-
       // 樹谷草原柔和日照大草坪（羽化漸層貼圖，與周圍草地自然融合無生硬接縫）
       const meadowTex = Textures3D.createMeadowTexture();
       const meadowPad = new THREE.Mesh(
@@ -199,70 +183,237 @@ window.TreeValley = window.TreeValley || {};
         new THREE.MeshStandardMaterial({ map: meadowTex, transparent: true, roughness: 0.94, depthWrite: false })
       );
       meadowPad.rotation.x = -Math.PI / 2;
-      meadowPad.position.set((GRASSLAND_BOUNDS.x + GRASSLAND_BOUNDS.w / 2) * S, 0.016, (GRASSLAND_BOUNDS.y + GRASSLAND_BOUNDS.h / 2) * S);
+      meadowPad.position.set((GRASSLAND_BOUNDS.x + GRASSLAND_BOUNDS.w / 2) * S, 0.012, (GRASSLAND_BOUNDS.y + GRASSLAND_BOUNDS.h / 2) * S);
       meadowPad.receiveShadow = true;
       this.scene.add(meadowPad);
 
+      // 統一規格：護緣路緣石 + 鋪面本體 + 圓角端點/轉彎接頭
+      const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: 0.86 });
+      const stoneCurbMat = mat(0xebe1cc, 0.92);
+      const bikeMat = new THREE.MeshStandardMaterial({ map: bikeTex, roughness: 0.82 });
+      const bikeCapMat = mat(0xd27a52, 0.84);
+      const bikeCurbMat = mat(0xeedfc7, 0.9);
+      const roadMat = new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.92 });
+      const roadCurbMat = mat(0xcfd5da, 0.9);
+
+      const seenCaps = new Set();
+      const placeCap = (keyPrefix, x, y, widthPx, radiusScale, centerY, height, material, tileU, tileV) => {
+        const key = `${keyPrefix}:${Math.round(x)},${Math.round(y)},${Math.round(widthPx)}`;
+        if (seenCaps.has(key)) return;
+        seenCaps.add(key);
+        const r = widthPx * S * 0.5 * radiusScale;
+        const cap = createCapMesh(height, r, material, tileU, tileV, 20);
+        cap.position.set(x * S, centerY, y * S);
+        cap.receiveShadow = true;
+        this.scene.add(cap);
+      };
+
+      const addSurfaceSeg = (x1, y1, x2, y2, wPx, opts) => {
+        const dx = (x2 - x1) * S;
+        const dz = (y2 - y1) * S;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.01) return;
+        const w = wPx * S;
+        const cx = ((x1 + x2) * 0.5) * S;
+        const cz = ((y1 + y2) * 0.5) * S;
+        const ang = -Math.atan2(dz, dx);
+
+        // 下層淡色石緣（Curb）＋圓角收邊，避免道路像貼片直切草地
+        const curbW = w + opts.curbExtra;
+        const curbGeom = new THREE.BoxGeometry(dist, opts.curbH, curbW);
+        const curb = new THREE.Mesh(curbGeom, opts.curbMat);
+        curb.position.set(cx, opts.curbY, cz);
+        curb.rotation.y = ang;
+        curb.receiveShadow = true;
+        this.scene.add(curb);
+        placeCap(`${opts.id}-curb`, x1, y1, wPx + opts.curbExtra / S, 1, opts.curbY, opts.curbH, opts.curbMat, 0, 0);
+        placeCap(`${opts.id}-curb`, x2, y2, wPx + opts.curbExtra / S, 1, opts.curbY, opts.curbH, opts.curbMat, 0, 0);
+
+        // 上層鋪面（依實際公尺長度計算 UV，杜絕石板/柏油/自行車道紋理拉伸）
+        const topGeom = tileTopUV(new THREE.BoxGeometry(dist, opts.topH, w), opts.tileU, opts.tileV || w, dist, w);
+        const top = new THREE.Mesh(topGeom, opts.topMat);
+        top.position.set(cx, opts.topY, cz);
+        top.rotation.y = ang;
+        top.receiveShadow = true;
+        this.scene.add(top);
+
+        placeCap(
+          `${opts.id}-cap`,
+          x1,
+          y1,
+          wPx,
+          1,
+          opts.capY,
+          opts.topH,
+          opts.capMat || opts.topMat,
+          opts.capTileU,
+          opts.capTileV
+        );
+        placeCap(
+          `${opts.id}-cap`,
+          x2,
+          y2,
+          wPx,
+          1,
+          opts.capY,
+          opts.topH,
+          opts.capMat || opts.topMat,
+          opts.capTileU,
+          opts.capTileV
+        );
+      };
+
+      const addPathSeg = (x1, y1, x2, y2, wPx = 76) =>
+        addSurfaceSeg(x1, y1, x2, y2, wPx, {
+          id: "stone",
+          curbExtra: 0.28,
+          curbH: 0.03,
+          curbY: 0.015,
+          curbMat: stoneCurbMat,
+          topH: 0.042,
+          topY: 0.025,
+          capY: 0.0253,
+          topMat: stoneMat,
+          tileU: 2.35,
+          tileV: 2.35,
+          capTileU: 2.35,
+          capTileV: 2.35
+        });
+
+      const addBikeSeg = (x1, y1, x2, y2, wPx = 58) =>
+        addSurfaceSeg(x1, y1, x2, y2, wPx, {
+          id: "bike",
+          curbExtra: 0.3,
+          curbH: 0.03,
+          curbY: 0.015,
+          curbMat: bikeCurbMat,
+          topH: 0.042,
+          topY: 0.0255,
+          capY: 0.026,
+          topMat: bikeMat,
+          capMat: bikeCapMat,
+          tileU: 2.6,
+          tileV: 0, // 0 => 精準對應車道寬度 w，讓兩側白色邊線始終沿邊延伸
+          capTileU: 0,
+          capTileV: 0
+        });
+
+      const addRoadSeg = (x1, y1, x2, y2, wPx = 110) =>
+        addSurfaceSeg(x1, y1, x2, y2, wPx, {
+          id: "road",
+          curbExtra: 0.42,
+          curbH: 0.032,
+          curbY: 0.016,
+          curbMat: roadCurbMat,
+          topH: 0.044,
+          topY: 0.027,
+          capY: 0.0274,
+          topMat: roadMat,
+          tileU: 3.4,
+          tileV: 3.4,
+          capTileU: 3.4,
+          capTileV: 3.4
+        });
+
+      // 中心東路（南北向雙線柏油幹道 x=1380）與 中心路（東西向柏油路 y=1120，於中心東路T字交會，不再與公園石板路重疊）
+      addRoadSeg(1380, 60, 1380, 1520, 118); // 中心東路
+      addRoadSeg(740, 1120, 1380, 1120, 108); // 中心路（西側進入園區路口）
+
+      // 中心東路南端圓形迴轉緩衝廣場（r=3.2m，中心正對南側生態步道）
+      const turnCurb = new THREE.Mesh(new THREE.CylinderGeometry(3.45, 3.5, 0.032, 28), roadCurbMat);
+      turnCurb.position.set(1380 * S, 0.016, 1520 * S);
+      turnCurb.receiveShadow = true;
+      const turnPadGeom = tileTopUV(new THREE.CylinderGeometry(3.15, 3.15, 0.045, 28), 3.4, 3.4, 6.3, 6.3);
+      const turnPad = new THREE.Mesh(turnPadGeom, roadMat);
+      turnPad.position.set(1380 * S, 0.0276, 1520 * S);
+      turnPad.receiveShadow = true;
+      const turnRing = new THREE.Mesh(new THREE.RingGeometry(1.7, 1.95, 28), mat(0xf1f3f5, 0.7));
+      turnRing.rotation.x = -Math.PI / 2;
+      turnRing.position.set(1380 * S, 0.052, 1520 * S);
+      this.scene.add(turnCurb, turnPad, turnRing);
+
+      // 道路白色虛線中線與路口停止線
+      for (let ry = 110; ry <= 1445; ry += 72) {
+        if (Math.abs(ry - 1120) < 95 || Math.abs(ry - 1020) < 42) continue;
+        addBox(this.scene, 0.14, 0.01, 1.4, 1380 * S, 0.052, ry * S, 0xf8f9fa, 0.7);
+      }
+      for (let rx = 795; rx <= 1250; rx += 72) {
+        addBox(this.scene, 1.4, 0.01, 0.14, rx * S, 0.052, 1120 * S, 0xf8f9fa, 0.7);
+      }
+
       // 園區石板步行道（對齊衛星圖真實動線，嚴格避開建築與柵欄）
-      addPathSeg(1300, 1080, 1300, 440, 56); // 西側商店街沿懷舊餐廳東側直通太陽能停車場
-      addPathSeg(1300, 680, 1180, 680, 56);  // 懷舊餐廳前廣場步道
-      addPathSeg(1300, 440, 1180, 440, 54);  // 太陽能停車場入口步道
-      addPathSeg(1300, 1080, 1030, 1080, 56); // 中心路北側商店街步道（經 7-11 前往音樂廳）
-      addPathSeg(1030, 1080, 1030, 1005, 56);
-      addPathSeg(1380, 1020, 1970, 1020, 72); // 跨過中心東路斑馬線至科學館南側廣場
+      addPathSeg(1300, 1075, 1300, 440, 56); // 西側商店街沿懷舊餐廳東側直通太陽能停車場
+      addPathSeg(1300, 680, 1180, 680, 56); // 懷舊餐廳前廣場步道
+      addPathSeg(1300, 440, 1180, 440, 54); // 太陽能停車場入口步道
+      addPathSeg(1300, 1075, 1030, 1075, 56); // 中心路北側商店街步道（經 7-11 前往音樂廳）
+      addPathSeg(1030, 1075, 1030, 1016, 56);
+      addPathSeg(1435, 1020, 1970, 1020, 72); // 跨過中心東路斑馬線至科學館南側廣場
       addPathSeg(1970, 1020, 1970, 820, 78); // 科學館大門正道
       addPathSeg(1690, 1020, 1690, 920, 64); // 戶外恐龍廣場步道
       addPathSeg(2445, 570, 2920, 570, 60); // 科學館東側門通往「樹谷草原」
       addPathSeg(2920, 570, 2920, 420, 58);
       addPathSeg(2920, 570, 2920, 740, 60); // 樹谷草原往南通往「樹谷農場北門」
-      // 衛星圖招牌路徑：從中心路×中心東路路口往東北彎進樹谷農場西門！
-      addPathSeg(1380, 1120, 2080, 1120, 68);
-      addPathSeg(2080, 1120, 2520, 1105, 68);
-      // 冒險體驗場聯絡道（科學館與農場南側）
+      // 東側入園主軸石板步道：自中心東路東側斑馬線平順延伸入樹谷農場西門
+      addPathSeg(1435, 1120, 2080, 1120, 72);
+      addPathSeg(2080, 1120, 2520, 1105, 70);
+      // 入口廣場銜接走道（確保從中心東路人行道與主軸步道皆可平順步入廣場）
+      addPathSeg(1535, 1120, 1535, 1245, 62);
+      addPathSeg(1435, 1245, 1535, 1245, 62);
+      // 冒險體驗場聯絡道（科學館與農場南側，並與中心東路南端迴轉處對齊相接）
       addPathSeg(1920, 1120, 1920, 1660, 66);
       addPathSeg(2810, 1450, 2810, 1540, 62);
-      addPathSeg(2810, 1540, 1920, 1540, 62);
+      addPathSeg(2810, 1540, 1380, 1540, 62);
 
-      // 西向園區環湖自行車聯絡道（通往遠方西側「風之谷／曼陀林湖」，約 1.2 km）
-      addPathSeg(740, 1120, 740, 1480, 58);
-      addPathSeg(740, 1480, 560, 1480, 58);
-      addPathSeg(560, 1480, 560, 1995, 58);
+      // 東西向園區專屬赤陶紅自行車聯絡道（清晰區隔人行石板路與單車專用道）
+      addBikeSeg(740, 1120, 740, 1480, 58);
+      addBikeSeg(740, 1480, 560, 1480, 58);
+      addBikeSeg(560, 1480, 560, 1995, 58);
 
-      // 東向園區環湖自行車聯絡道（通往遠方東側「樹之谷／瘦砂湖」，約 1.5 km）
-      addPathSeg(2520, 1105, 3520, 1105, 58);
-      addPathSeg(3520, 1105, 3520, 1985, 56);
-      addPathSeg(3520, 1985, 3745, 1985, 56);
+      addBikeSeg(2520, 1105, 3520, 1105, 58);
+      addBikeSeg(3520, 1105, 3520, 1985, 56);
+      addBikeSeg(3520, 1985, 3745, 1985, 56);
 
-      // 延伸支線步道串聯西北綠能區、東北苗圃溫室與南側生態林帶（消除空曠感並繞開建築）
+      // 延伸支線步道串聯西北綠能區、東北苗圃溫室與南側生態林帶（南線從 中心東路(1380,1520) 正中央順暢接出）
       addPathSeg(740, 1120, 740, 880, 48);
       addPathSeg(740, 880, 615, 880, 48);
       addPathSeg(615, 880, 615, 450, 48);
       addPathSeg(615, 450, 550, 450, 48);
       addPathSeg(740, 1480, 840, 1515, 44);
       addPathSeg(3520, 1105, 3520, 550, 50);
-      addPathSeg(3520, 550, 3695, 550, 50);
+      addPathSeg(3520, 550, 3684, 550, 50);
       addPathSeg(3520, 1438, 3630, 1438, 44);
-      addPathSeg(1430, 1520, 1430, 2170, 50);
-      addPathSeg(1430, 2170, 1390, 2170, 50);
+      addPathSeg(1380, 1520, 1380, 2030, 54);
+      addPathSeg(1380, 2030, 1430, 2030, 52);
+      addPathSeg(1430, 2030, 1430, 2170, 50);
+      addPathSeg(1430, 2170, 1401, 2170, 50);
       addPathSeg(2498, 2120, 2498, 2290, 46);
 
-      // 中心路 × 中心東路入口廣場 + 樹谷太陽徽章
-      const plaza = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.9, 0.06, 32), pathMat);
-      plaza.position.set(1300 * S, 0.03, 1080 * S);
+      // 樹谷樂園東南角入口迎賓廣場 + 樹谷太陽徽章（移至中心東路×中心路東南人行角 (1535,1245)，不再壓蓋柏油十字路口）
+      const plazaCurb = new THREE.Mesh(new THREE.CylinderGeometry(4.02, 4.08, 0.032, 32), stoneCurbMat);
+      plazaCurb.position.set(1535 * S, 0.016, 1245 * S);
+      plazaCurb.receiveShadow = true;
+      const plazaGeom = tileTopUV(new THREE.CylinderGeometry(3.8, 3.85, 0.044, 32), 2.35, 2.35, 7.6, 7.6);
+      const plaza = new THREE.Mesh(plazaGeom, stoneMat);
+      plaza.position.set(1535 * S, 0.0265, 1245 * S);
       plaza.receiveShadow = true;
-      this.scene.add(plaza);
+      this.scene.add(plazaCurb, plaza);
 
-      const emblemOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.065, 24), mat(0xfff8e1));
-      emblemOuter.position.set(1300 * S, 0.034, 1080 * S);
-      const emblemInner = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.07, 24), mat(0x58ba6d));
-      emblemInner.position.set(1300 * S, 0.036, 1080 * S);
-      const emblemCore = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.075, 18), mat(0xffd43b));
-      emblemCore.position.set(1300 * S, 0.038, 1080 * S);
+      const emblemOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.01, 24), mat(0xfff8e1));
+      emblemOuter.position.set(1535 * S, 0.051, 1245 * S);
+      const emblemInner = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.01, 24), mat(0x58ba6d));
+      emblemInner.position.set(1535 * S, 0.053, 1245 * S);
+      const emblemCore = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.01, 18), mat(0xffd43b));
+      emblemCore.position.set(1535 * S, 0.055, 1245 * S);
       this.scene.add(emblemOuter, emblemInner, emblemCore);
 
-      // 中心東路斑馬線（跨越中心東路前往科學館與農場）
-      for (let cz = 996; cz <= 1044; cz += 12) {
-        addBox(this.scene, 1.2, 0.05, 0.28, 1380 * S, 0.026, cz * S, 0xfffdf6);
+      // 路口行人穿越斑馬線（北：科學館南步道、南：入口迎賓廣場、西：中心路、東：入園主步道）
+      for (let cx = -36; cx <= 36; cx += 18) {
+        addBox(this.scene, 0.34, 0.01, 1.45, (1380 + cx) * S, 0.052, 1020 * S, 0xfffdf6, 0.7);
+        addBox(this.scene, 0.34, 0.01, 1.45, (1380 + cx) * S, 0.052, 1235 * S, 0xfffdf6, 0.7);
+      }
+      for (let cz = -32; cz <= 32; cz += 16) {
+        addBox(this.scene, 1.45, 0.01, 0.32, 1300 * S, 0.052, (1120 + cz) * S, 0xfffdf6, 0.7);
+        addBox(this.scene, 1.3, 0.01, 0.32, 1428 * S, 0.052, (1120 + cz) * S, 0xfffdf6, 0.7);
       }
 
       // 服務中心旁「園區單車驛站」＋ 里程指示牌（象徵遠距雙湖需騎車或長距散步）
@@ -281,7 +432,7 @@ window.TreeValley = window.TreeValley || {};
       }
       this.scene.add(bikeStation);
 
-      for (const [sx, sz, col] of [[1265, 1145, 0x4fb872], [625, 1930, 0x4dabf7], [3575, 1930, 0xf4a261]]) {
+      for (const [sx, sz, col] of [[1475, 1210, 0x4fb872], [625, 1930, 0x4dabf7], [3575, 1930, 0xf4a261]]) {
         addBox(this.scene, 0.14, 1.45, 0.14, sx * S, 0.72, sz * S, 0x8a5a2b);
         addBox(this.scene, 1.05, 0.38, 0.1, sx * S, 1.25, sz * S, col);
       }
@@ -473,7 +624,7 @@ window.TreeValley = window.TreeValley || {};
 
       // 1. 園區木頭公告欄 + 廣場木長椅 + 小營火
       const board = new THREE.Group();
-      board.position.set(1235 * S, 0, 1015 * S);
+      board.position.set(1605 * S, 0, 1175 * S);
       addBox(board, 0.22, 1.2, 0.22, -0.8, 0.6, 0, 0x8a5a2b);
       addBox(board, 0.22, 1.2, 0.22, 0.8, 0.6, 0, 0x8a5a2b);
       addBox(board, 2.2, 1.4, 0.22, 0, 1.5, 0, 0xcf9860);
@@ -484,7 +635,7 @@ window.TreeValley = window.TreeValley || {};
       this.scene.add(board);
 
       // 廣場與林道區木長椅
-      for (const [bx, bz] of [[1215, 1150], [1120, 745], [625, 1955], [3620, 1965], [600, 815], [3625, 620], [1440, 2170], [2575, 2270]]) {
+      for (const [bx, bz] of [[1520, 1315], [1120, 745], [625, 1955], [3620, 1965], [600, 815], [3625, 620], [1440, 2170], [2575, 2270]]) {
         const bench = new THREE.Group();
         bench.position.set(bx * S, 0, bz * S);
         addBox(bench, 1.7, 0.2, 0.72, 0, 0.45, 0, 0xc88f56);
@@ -496,7 +647,7 @@ window.TreeValley = window.TreeValley || {};
 
       // 廣場旁小營火＋木頭圓凳
       const camp = new THREE.Group();
-      camp.position.set(1485 * S, 0, 1215 * S);
+      camp.position.set(1665 * S, 0, 1295 * S);
       for (let a = 0; a < 5; a++) {
         const ang = (a * Math.PI * 2) / 5;
         const log = addBox(camp, 0.65, 0.14, 0.14, Math.cos(ang) * 0.22, 0.1, Math.sin(ang) * 0.22, 0x8a5a2b);
@@ -2391,12 +2542,11 @@ window.TreeValley = window.TreeValley || {};
       mctx.clearRect(0, 0, mw, mh);
       mctx.fillStyle = "#a5dc8d";
       mctx.fillRect(0, 0, mw, mh);
-      // 東西向自行車聯絡道、中心東路與中心路示意線
-      mctx.strokeStyle = "#d9c297";
+      // 東西向自行車聯絡道、園區主軸步道與中心東路/中心路示意線
+      mctx.strokeStyle = "#d9825b";
       mctx.lineWidth = 2.5;
       mctx.beginPath();
-      mctx.moveTo(1380 * sx, 1120 * sy);
-      mctx.lineTo(740 * sx, 1120 * sy);
+      mctx.moveTo(740 * sx, 1120 * sy);
       mctx.lineTo(740 * sx, 1480 * sy);
       mctx.lineTo(560 * sx, 1480 * sy);
       mctx.lineTo(560 * sx, 1995 * sy);
@@ -2406,10 +2556,28 @@ window.TreeValley = window.TreeValley || {};
       mctx.lineTo(3745 * sx, 1985 * sy);
       mctx.stroke();
 
-      // 中心東路（南北幹道）與中心路（東西幹道）
+      mctx.strokeStyle = "#d9c297";
+      mctx.lineWidth = 2;
+      mctx.beginPath();
+      mctx.moveTo(1435 * sx, 1120 * sy);
+      mctx.lineTo(2080 * sx, 1120 * sy);
+      mctx.lineTo(2520 * sx, 1105 * sy);
+      mctx.moveTo(1380 * sx, 1520 * sy);
+      mctx.lineTo(1380 * sx, 2030 * sy);
+      mctx.lineTo(1430 * sx, 2030 * sy);
+      mctx.lineTo(1430 * sx, 2170 * sy);
+      mctx.lineTo(1401 * sx, 2170 * sy);
+      mctx.moveTo(1380 * sx, 1540 * sy);
+      mctx.lineTo(1920 * sx, 1540 * sy);
+      mctx.stroke();
+
+      // 中心東路（南北幹道＋南端迴轉廣場）與 中心路（西側東西幹道）
       mctx.fillStyle = "#6c757d";
       mctx.fillRect(1345 * sx, 60 * sy, 70 * sx, 1460 * sy);
-      mctx.fillRect(740 * sx, 1088 * sy, 1380 * sx, 64 * sy);
+      mctx.fillRect(740 * sx, 1088 * sy, 640 * sx, 64 * sy);
+      mctx.beginPath();
+      mctx.arc(1380 * sx, 1520 * sy, 78 * sx, 0, Math.PI * 2);
+      mctx.fill();
 
       // 樹谷草原（柔和暖陽嫩草綠＋淡淡描邊，不再螢光刺眼）
       mctx.fillStyle = "#c7eb98";

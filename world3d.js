@@ -6,6 +6,7 @@ window.TreeValley = window.TreeValley || {};
     WORLD_HEIGHT,
     MUSEUM_BOUNDS,
     FARM_BOUNDS,
+    ADVENTURE_BOUNDS,
     SERVICE_CENTER_RECT,
     RESTAURANT_RECT,
     TREE_VALLEY_COTTAGE_RECT,
@@ -114,7 +115,7 @@ window.TreeValley = window.TreeValley || {};
 
     buildSkyBackdrop() {
       // 柔和的藍天白雲地平線氛圍環
-      const skyGeo = new THREE.SphereGeometry(120, 24, 16);
+      const skyGeo = new THREE.SphereGeometry(180, 24, 16);
       const canvas = document.createElement("canvas");
       canvas.width = 16;
       canvas.height = 128;
@@ -141,7 +142,7 @@ window.TreeValley = window.TreeValley || {};
 
       // 廣闊無邊際感草地（延伸到遠方地平線）
       const ground = new THREE.Mesh(
-        new THREE.PlaneGeometry(280, 240),
+        new THREE.PlaneGeometry(380, 300),
         new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.92 })
       );
       ground.rotation.x = -Math.PI / 2;
@@ -163,85 +164,109 @@ window.TreeValley = window.TreeValley || {};
         this.scene.add(m);
       };
 
-      addPathSeg(40, 1120, 800, 1120, 86);
-      addPathSeg(800, 1120, 800, 880, 86);
-      addPathSeg(635, 1120, 635, 965, 68);
-      addPathSeg(635, 965, 470, 965, 68);
-      addPathSeg(800, 1120, 820, 1275, 76);
-      addPathSeg(820, 1275, 1425, 1275, 76);
-      addPathSeg(1425, 1275, 1425, 735, 76);
-      addPathSeg(1425, 735, 1580, 735, 76);
-      addPathSeg(1345, 580, 1425, 580, 64);
-      addPathSeg(1425, 580, 1425, 735, 64);
-      addPathSeg(820, 1275, 1180, 1275, 72);
-      addPathSeg(1180, 1275, 1180, 1510, 72);
-      addPathSeg(2030, 1085, 2030, 1275, 62);
-      addPathSeg(2030, 1275, 1180, 1275, 62);
-      addPathSeg(420, 1120, 420, 1380, 64);
-      addPathSeg(420, 1380, 538, 1480, 64);
-      addPathSeg(420, 1270, 295, 1270, 52);
-      // 串聯懷舊餐廳、風之谷與南側「樹之谷（瘦砂生態中心）」步道
-      addPathSeg(820, 1275, 820, 1410, 62);
-      addPathSeg(820, 1410, 725, 1410, 58);
-      addPathSeg(725, 1410, 725, 1630, 58);
-      addPathSeg(725, 1630, 845, 1630, 58);
-      addPathSeg(538, 1480, 725, 1480, 54);
+      addPathSeg(800, 1120, 1560, 1120, 86);
+      addPathSeg(1560, 1120, 1560, 880, 86);
+      addPathSeg(1395, 1120, 1395, 965, 68);
+      addPathSeg(1395, 965, 1230, 965, 68);
+      addPathSeg(1560, 1120, 1580, 1275, 76);
+      addPathSeg(1580, 1275, 2185, 1275, 76);
+      addPathSeg(2185, 1275, 2185, 735, 76);
+      addPathSeg(2185, 735, 2340, 735, 76);
+      addPathSeg(2105, 580, 2185, 580, 64);
+      addPathSeg(2185, 580, 2185, 735, 64);
+      addPathSeg(1580, 1275, 1940, 1275, 72);
+      addPathSeg(1940, 1275, 1940, 1510, 72);
+      addPathSeg(2790, 1085, 2790, 1275, 62);
+      addPathSeg(2790, 1275, 1940, 1275, 62);
+      addPathSeg(1180, 1270, 1055, 1270, 52);
+
+      // 西向園區環湖自行車聯絡道（通往遠方西側「風之谷／曼陀林湖」，約 1.2 km）
+      addPathSeg(1180, 1120, 740, 1120, 66);
+      addPathSeg(740, 1120, 740, 1480, 58);
+      addPathSeg(740, 1480, 560, 1480, 58);
+      addPathSeg(560, 1480, 560, 1995, 58);
+
+      // 東向園區環湖自行車聯絡道（通往遠方東側「樹之谷／瘦砂湖」，約 1.5 km）
+      addPathSeg(2185, 1275, 3520, 1275, 58);
+      addPathSeg(3520, 1275, 3520, 1985, 56);
+      addPathSeg(3520, 1985, 3745, 1985, 56);
 
       // 入口圓形廣場 + 樹谷太陽徽章
       const plaza = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.3, 0.06, 32), pathMat);
-      plaza.position.set(420 * S, 0.03, 1120 * S);
+      plaza.position.set(1180 * S, 0.03, 1120 * S);
       plaza.receiveShadow = true;
       this.scene.add(plaza);
 
       const emblemOuter = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 0.065, 24), mat(0xfff8e1));
-      emblemOuter.position.set(420 * S, 0.034, 1120 * S);
+      emblemOuter.position.set(1180 * S, 0.034, 1120 * S);
       const emblemInner = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.07, 24), mat(0x58ba6d));
-      emblemInner.position.set(420 * S, 0.036, 1120 * S);
+      emblemInner.position.set(1180 * S, 0.036, 1120 * S);
       const emblemCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.075, 18), mat(0xffd43b));
-      emblemCore.position.set(420 * S, 0.038, 1120 * S);
+      emblemCore.position.set(1180 * S, 0.038, 1120 * S);
       this.scene.add(emblemOuter, emblemInner, emblemCore);
 
       // 斑馬線
-      for (let cx = 772; cx <= 828; cx += 14) {
+      for (let cx = 1532; cx <= 1588; cx += 14) {
         addBox(this.scene, 0.35, 0.06, 1.0, cx * S, 0.035, 1035 * S, 0xfffdf6);
       }
 
-      // 風之谷「曼陀林湖」（琴身圓湖＋右側漸細琴頸砂岸與水域＋曼陀林橋＋公共藝術）
-      const mBodyShore = new THREE.Mesh(new THREE.CylinderGeometry(6.9, 7.2, 0.04, 32), mat(0xebdab4, 0.95));
-      mBodyShore.scale.set(1, 1, 0.8);
-      mBodyShore.position.set(415 * S, 0.02, 1645 * S);
+      // 服務中心旁「園區單車驛站」＋ 雙向里程指示牌（象徵遠距雙湖需騎車或長距散步）
+      const bikeStation = new THREE.Group();
+      bikeStation.position.set(970 * S, 0, 1345 * S);
+      addBox(bikeStation, 2.2, 0.08, 1.1, 0, 0.04, 0, 0xd8cfc0);
+      for (const [bx, bCol] of [[-0.55, 0x4fb872], [0.55, 0x4dabf7]]) {
+        for (const wz of [-0.36, 0.36]) {
+          const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.045, 6, 14), mat(0x2b2d42));
+          wheel.rotation.y = Math.PI / 2;
+          wheel.position.set(bx, 0.28, wz);
+          bikeStation.add(wheel);
+        }
+        addBox(bikeStation, 0.08, 0.08, 0.72, bx, 0.45, 0, bCol);
+        addBox(bikeStation, 0.32, 0.06, 0.06, bx, 0.65, 0.32, 0x2b2d42);
+      }
+      this.scene.add(bikeStation);
+
+      for (const [sx, sz, col] of [[1095, 1165, 0x4fb872], [625, 1930, 0x4dabf7], [3575, 1930, 0xf4a261]]) {
+        addBox(this.scene, 0.14, 1.45, 0.14, sx * S, 0.72, sz * S, 0x8a5a2b);
+        addBox(this.scene, 1.05, 0.38, 0.1, sx * S, 1.25, sz * S, col);
+      }
+
+      // 西側遠距：風之谷「曼陀林湖」（琴身圓湖＋右側漸細琴頸砂岸與水域＋曼陀林橋＋公共藝術）
+      const mBodyShore = new THREE.Mesh(new THREE.CylinderGeometry(8.3, 8.6, 0.04, 32), mat(0xebdab4, 0.95));
+      mBodyShore.scale.set(1, 1, 0.76);
+      mBodyShore.position.set(425 * S, 0.02, 2180 * S);
       mBodyShore.receiveShadow = true;
-      const mNeckShore = new THREE.Mesh(new THREE.CylinderGeometry(4.4, 4.6, 0.04, 24), mat(0xebdab4, 0.95));
+      const mNeckShore = new THREE.Mesh(new THREE.CylinderGeometry(5.3, 5.6, 0.04, 24), mat(0xebdab4, 0.95));
       mNeckShore.scale.set(1, 1, 0.65);
-      mNeckShore.position.set(585 * S, 0.02, 1645 * S);
+      mNeckShore.position.set(630 * S, 0.02, 2180 * S);
       mNeckShore.receiveShadow = true;
       this.scene.add(mBodyShore, mNeckShore);
 
       const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, roughness: 0.25, metalness: 0.08 });
-      const mBodyWater = new THREE.Mesh(new THREE.CylinderGeometry(6.2, 6.2, 0.05, 32), waterMat);
-      mBodyWater.scale.set(1, 1, 0.8);
-      mBodyWater.position.set(415 * S, 0.03, 1645 * S);
+      const mBodyWater = new THREE.Mesh(new THREE.CylinderGeometry(7.6, 7.6, 0.05, 32), waterMat);
+      mBodyWater.scale.set(1, 1, 0.76);
+      mBodyWater.position.set(425 * S, 0.03, 2180 * S);
       mBodyWater.receiveShadow = true;
-      const mNeckWater = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 3.8, 0.05, 24), waterMat);
+      const mNeckWater = new THREE.Mesh(new THREE.CylinderGeometry(4.8, 4.8, 0.05, 24), waterMat);
       mNeckWater.scale.set(1, 1, 0.65);
-      mNeckWater.position.set(585 * S, 0.03, 1645 * S);
+      mNeckWater.position.set(630 * S, 0.03, 2180 * S);
       mNeckWater.receiveShadow = true;
       this.scene.add(mBodyWater, mNeckWater);
 
       // 跨越曼陀林湖的木造「曼陀林橋」與橋頭暖燈柱
       const bridgeDeck = new THREE.Mesh(
-        new THREE.BoxGeometry(2.4, 0.26, 10.6),
+        new THREE.BoxGeometry(2.5, 0.26, 12.2),
         new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.8 })
       );
-      bridgeDeck.position.set(538 * S, 0.16, 1640 * S);
+      bridgeDeck.position.set(560 * S, 0.16, 2178 * S);
       bridgeDeck.castShadow = true;
       bridgeDeck.receiveShadow = true;
       this.scene.add(bridgeDeck);
-      for (const rx of [510 * S, 566 * S]) {
-        addBox(this.scene, 0.14, 0.62, 10.4, rx, 0.48, 1640 * S, 0xfff8e7);
+      for (const rx of [532 * S, 588 * S]) {
+        addBox(this.scene, 0.14, 0.62, 12.0, rx, 0.48, 2178 * S, 0xfff8e7);
       }
-      for (const lx of [508, 568]) {
-        for (const lz of [1515, 1765]) {
+      for (const lx of [528, 592]) {
+        for (const lz of [2035, 2320]) {
           addBox(this.scene, 0.22, 0.88, 0.22, lx * S, 0.46, lz * S, 0x8a5c32);
           const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe47a }));
           bulb.position.set(lx * S, 0.98, lz * S);
@@ -249,9 +274,9 @@ window.TreeValley = window.TreeValley || {};
         }
       }
 
-      // 風之谷西側草地公共藝術（「生命之泉／風動雙環雕塑」）
+      // 風之谷草地公共藝術（「生命之泉／風動雙環雕塑」）
       const artGroup = new THREE.Group();
-      artGroup.position.set(325 * S, 0, 1480 * S);
+      artGroup.position.set(330 * S, 0, 1950 * S);
       const artBase = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, 0.26, 20), mat(0xd8cfc0));
       artBase.position.y = 0.13;
       const artPillar = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 1.85, 12), mat(0x5ba4bd, 0.35));
@@ -264,24 +289,41 @@ window.TreeValley = window.TreeValley || {};
       artGroup.add(artBase, artPillar, artRing1, artRing2);
       this.scene.add(artGroup);
 
-      // 樹之谷「瘦砂湖」（南側生態公園水域 + 荷葉 + 白鴨）
-      const sShore = new THREE.Mesh(new THREE.CylinderGeometry(4.7, 5.0, 0.04, 28), mat(0xebdab4, 0.95));
-      sShore.scale.set(1, 1, 0.64);
-      sShore.position.set(885 * S, 0.02, 1805 * S);
+      // 東側遠距：樹之谷「瘦砂湖」大型生態湖泊（與風之谷同級的大型滯洪湖泊＋觀景木棧橋＋荷葉）
+      const sShore = new THREE.Mesh(new THREE.CylinderGeometry(11.3, 11.7, 0.04, 36), mat(0xebdab4, 0.95));
+      sShore.scale.set(1, 1, 0.7);
+      sShore.position.set(3800 * S, 0.02, 2245 * S);
       sShore.receiveShadow = true;
-      const sLake = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.2, 0.05, 28), waterMat);
-      sLake.scale.set(1, 1, 0.62);
-      sLake.position.set(885 * S, 0.03, 1805 * S);
+      const sLake = new THREE.Mesh(new THREE.CylinderGeometry(10.5, 10.5, 0.05, 36), waterMat);
+      sLake.scale.set(1, 1, 0.7);
+      sLake.position.set(3800 * S, 0.03, 2245 * S);
       sLake.receiveShadow = true;
       this.scene.add(sShore, sLake);
-      for (const [px, pz] of [[845, 1790], [920, 1825]]) {
-        const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 12, 1, false, 0.2, Math.PI * 1.85), mat(0x3fb950));
+
+      // 瘦砂湖北岸觀景木棧橋與暖燈柱
+      const sPier = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.28, 4.6),
+        new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.8 })
+      );
+      sPier.position.set(3745 * S, 0.15, 2068 * S);
+      sPier.castShadow = true;
+      sPier.receiveShadow = true;
+      this.scene.add(sPier);
+      for (const lx of [3712, 3778]) {
+        addBox(this.scene, 0.22, 0.88, 0.22, lx * S, 0.46, 2025 * S, 0x8a5c32);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffe47a }));
+        bulb.position.set(lx * S, 0.98, 2025 * S);
+        this.scene.add(bulb);
+      }
+
+      for (const [px, pz] of [[3670, 2205], [3910, 2270], [3795, 2335]]) {
+        const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.05, 14, 1, false, 0.2, Math.PI * 1.85), mat(0x3fb950));
         pad.position.set(px * S, 0.06, pz * S);
         this.scene.add(pad);
       }
 
-      // 湖面白色小鴨（曼陀林湖 2 隻 + 瘦砂湖 1 隻）
-      for (const [dx, dz] of [[410, 1615], [595, 1655], [885, 1800]]) {
+      // 雙湖白色水鴨（曼陀林湖 2 隻 + 瘦砂湖 2 隻）
+      for (const [dx, dz] of [[420, 2155], [640, 2190], [3720, 2235], [3875, 2205]]) {
         const duck = new THREE.Group();
         const body = new THREE.Mesh(new THREE.SphereGeometry(0.34, 12, 10), mat(0xffffff));
         body.scale.set(1.2, 0.75, 0.9);
@@ -300,7 +342,7 @@ window.TreeValley = window.TreeValley || {};
     buildTreesAndFlowers() {
       // 遠方地平線邊緣的森林背景樹群（營造無邊際森林氛圍）
       const bgTreeGroup = new THREE.Group();
-      for (let i = 0; i < 42; i++) {
+      for (let i = 0; i < 58; i++) {
         const tx = -8 + (i * 3.1);
         this.createTreeMesh(bgTreeGroup, tx, -2.5 - (i % 3) * 1.4, "oak", null, 1.1);
       }
@@ -376,7 +418,7 @@ window.TreeValley = window.TreeValley || {};
 
       // 1. 園區木頭公告欄 + 溫馨廣場露營營火與木頭長椅
       const board = new THREE.Group();
-      board.position.set(330 * S, 0, 1020 * S);
+      board.position.set(1090 * S, 0, 1020 * S);
       addBox(board, 0.22, 1.2, 0.22, -0.8, 0.6, 0, 0x8a5a2b);
       addBox(board, 0.22, 1.2, 0.22, 0.8, 0.6, 0, 0x8a5a2b);
       addBox(board, 2.2, 1.4, 0.22, 0, 1.5, 0, 0xcf9860);
@@ -386,8 +428,8 @@ window.TreeValley = window.TreeValley || {};
       addBox(board, 2.35, 0.16, 0.34, 0, 2.24, 0, 0x58ba6d);
       this.scene.add(board);
 
-      // 廣場木長椅與露營營火＋木頭圓凳
-      for (const [bx, bz] of [[342, 1168], [500, 1168], [670, 1445]]) {
+      // 廣場與雙湖區木長椅
+      for (const [bx, bz] of [[1102, 1168], [1260, 1168], [625, 1955], [3620, 1965]]) {
         const bench = new THREE.Group();
         bench.position.set(bx * S, 0, bz * S);
         addBox(bench, 1.7, 0.2, 0.72, 0, 0.45, 0, 0xc88f56);
@@ -399,7 +441,7 @@ window.TreeValley = window.TreeValley || {};
 
       // 廣場旁小營火＋木頭圓凳
       const camp = new THREE.Group();
-      camp.position.set(540 * S, 0, 1230 * S);
+      camp.position.set(1300 * S, 0, 1230 * S);
       for (let a = 0; a < 5; a++) {
         const ang = (a * Math.PI * 2) / 5;
         const log = addBox(camp, 0.65, 0.14, 0.14, Math.cos(ang) * 0.22, 0.1, Math.sin(ang) * 0.22, 0x8a5a2b);
@@ -521,20 +563,20 @@ window.TreeValley = window.TreeValley || {};
 
       // 科學館南面外觀細節：石階、玻璃大門、博物館立柱、展覽旗幟與窗戶
       const southZ = 880 * S + 0.05;
-      addBox(this.scene, 8.0, 0.22, 1.6, 800 * S, 0.11, southZ + 0.5, 0xe2d5be);
-      addBox(this.scene, 6.2, 2.7, 0.25, 800 * S, 1.35, southZ - 0.5, 0x8fd3e8, 0.25);
-      for (const px of [710, 890]) {
+      addBox(this.scene, 8.0, 0.22, 1.6, 1560 * S, 0.11, southZ + 0.5, 0xe2d5be);
+      addBox(this.scene, 6.2, 2.7, 0.25, 1560 * S, 1.35, southZ - 0.5, 0x8fd3e8, 0.25);
+      for (const px of [1470, 1650]) {
         const col = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 3.2, 14), mat(0xe8dcc6));
         col.position.set(px * S, 1.6, southZ + 0.25);
         col.castShadow = true;
         this.scene.add(col);
       }
       // 旗幟掛布與正面窗戶
-      for (const wx of [360, 480, 600, 1000, 1120, 1240]) {
+      for (const wx of [1120, 1240, 1360, 1760, 1880, 2000]) {
         addBox(this.scene, 2.1, 1.45, 0.15, wx * S, 1.75, southZ - 0.1, 0x9cd8eb, 0.25);
         addBox(this.scene, 2.3, 0.2, 0.25, wx * S, 0.98, southZ - 0.05, 0xcab693);
       }
-      for (const [bx, bCol] of [[665, 0xe66f51], [935, 0x4fb872]]) {
+      for (const [bx, bCol] of [[1425, 0xe66f51], [1695, 0x4fb872]]) {
         addBox(this.scene, 1.15, 2.05, 0.12, bx * S, 1.8, southZ + 0.05, bCol);
       }
 
@@ -580,7 +622,7 @@ window.TreeValley = window.TreeValley || {};
       }
 
       // 農場西大門木頭迎賓拱門 + 彩旗 + 飼料亭
-      const gateX = 1520 * S;
+      const gateX = 2280 * S;
       const gateZ = 735 * S;
       addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 650 * S, 0x9c6644);
       addBox(this.scene, 0.45, 2.8, 0.45, gateX, 1.4, 820 * S, 0x9c6644);
@@ -593,8 +635,8 @@ window.TreeValley = window.TreeValley || {};
         this.scene.add(flag);
       }
 
-      // 公園路燈
-      for (const [lx, ly] of [[545, 1068], [720, 1068], [895, 1068], [1310, 1222], [472, 1345]]) {
+      // 公園與環湖自行車道路燈
+      for (const [lx, ly] of [[1305, 1068], [1480, 1068], [1655, 1068], [2070, 1222], [740, 1345], [3520, 1580]]) {
         addBox(this.scene, 0.16, 2.2, 0.16, lx * S, 1.1, ly * S, 0x48545e);
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), new THREE.MeshBasicMaterial({ color: 0xffecad }));
         lamp.position.set(lx * S, 2.3, ly * S);
@@ -632,7 +674,7 @@ window.TreeValley = window.TreeValley || {};
       band.rotation.x = Math.PI / 2;
       band.position.y = 1.68;
       bal.add(sphere, band);
-      bal.position.set(260 * S, 3.2, 960 * S);
+      bal.position.set(1020 * S, 3.2, 960 * S);
       this.scene.add(bal);
       this.animatedProps.balloon = bal;
     }
@@ -1825,10 +1867,10 @@ window.TreeValley = window.TreeValley || {};
 
       // 冒險高空木塔間實體 3D 吊橋木板、蔓藤繩與滑索
       const ropeSegments = [
-        [[1180, 1510], [1465, 1410]],
-        [[1465, 1410], [1765, 1390]],
-        [[1765, 1390], [2065, 1435]],
-        [[2065, 1435], [2345, 1625]]
+        [[1940, 1510], [2225, 1410]],
+        [[2225, 1410], [2525, 1390]],
+        [[2525, 1390], [2825, 1435]],
+        [[2825, 1435], [3105, 1625]]
       ];
       for (const [[x1, y1], [x2, y2]] of ropeSegments) {
         const p1 = new THREE.Vector3(x1 * S, 3.85, y1 * S);
@@ -1864,8 +1906,8 @@ window.TreeValley = window.TreeValley || {};
       }
 
       const zipGeo = new THREE.BufferGeometry().setFromPoints([
-        new THREE.Vector3(2345 * S, 3.9, 1625 * S),
-        new THREE.Vector3(1950 * S, 3.4, 1745 * S)
+        new THREE.Vector3(3105 * S, 3.9, 1625 * S),
+        new THREE.Vector3(2710 * S, 3.4, 1745 * S)
       ]);
       this.scene.add(new THREE.Line(zipGeo, new THREE.LineBasicMaterial({ color: 0xffd43b })));
 
@@ -2140,12 +2182,27 @@ window.TreeValley = window.TreeValley || {};
       mctx.clearRect(0, 0, mw, mh);
       mctx.fillStyle = "#9be085";
       mctx.fillRect(0, 0, mw, mh);
+      // 東西向自行車聯絡道示意線（呈現雙湖距離感）
+      mctx.strokeStyle = "#d9c297";
+      mctx.lineWidth = 2.5;
+      mctx.beginPath();
+      mctx.moveTo(1180 * sx, 1120 * sy);
+      mctx.lineTo(740 * sx, 1120 * sy);
+      mctx.lineTo(740 * sx, 1480 * sy);
+      mctx.lineTo(560 * sx, 1480 * sy);
+      mctx.lineTo(560 * sx, 1995 * sy);
+      mctx.moveTo(2185 * sx, 1275 * sy);
+      mctx.lineTo(3520 * sx, 1275 * sy);
+      mctx.lineTo(3520 * sx, 1985 * sy);
+      mctx.lineTo(3745 * sx, 1985 * sy);
+      mctx.stroke();
+
       mctx.fillStyle = "#6ca1af";
       mctx.fillRect(MUSEUM_BOUNDS.x * sx, MUSEUM_BOUNDS.y * sy, MUSEUM_BOUNDS.w * sx, MUSEUM_BOUNDS.h * sy);
       mctx.fillStyle = "#bde87c";
       mctx.fillRect(FARM_BOUNDS.x * sx, FARM_BOUNDS.y * sy, FARM_BOUNDS.w * sx, FARM_BOUNDS.h * sy);
       mctx.fillStyle = "#6bc484";
-      mctx.fillRect(1080 * sx, 1300 * sy, 1380 * sx, 600 * sy);
+      mctx.fillRect(ADVENTURE_BOUNDS.x * sx, ADVENTURE_BOUNDS.y * sy, ADVENTURE_BOUNDS.w * sx, ADVENTURE_BOUNDS.h * sy);
       // 服務中心、懷舊餐廳、樹之谷歐風小屋
       mctx.fillStyle = "#d9c6a5";
       mctx.fillRect(SERVICE_CENTER_RECT.x * sx, SERVICE_CENTER_RECT.y * sy, SERVICE_CENTER_RECT.w * sx, SERVICE_CENTER_RECT.h * sy);
@@ -2153,20 +2210,23 @@ window.TreeValley = window.TreeValley || {};
       mctx.fillRect(RESTAURANT_RECT.x * sx, RESTAURANT_RECT.y * sy, RESTAURANT_RECT.w * sx, RESTAURANT_RECT.h * sy);
       mctx.fillStyle = "#d89b6e";
       mctx.fillRect(TREE_VALLEY_COTTAGE_RECT.x * sx, TREE_VALLEY_COTTAGE_RECT.y * sy, TREE_VALLEY_COTTAGE_RECT.w * sx, TREE_VALLEY_COTTAGE_RECT.h * sy);
-      // 風之谷曼陀林湖 + 曼陀林橋 + 樹之谷瘦砂湖
-      mctx.fillStyle = "#74d4ec";
+      // 西側風之谷「曼陀林湖」+ 曼陀林橋
+      mctx.fillStyle = "#5fc7e6";
       mctx.beginPath();
-      mctx.ellipse(415 * sx, 1645 * sy, 155 * sx, 125 * sy, 0, 0, Math.PI * 2);
+      mctx.ellipse(425 * sx, 2180 * sy, 195 * sx, 145 * sy, 0, 0, Math.PI * 2);
       mctx.fill();
       mctx.beginPath();
-      mctx.ellipse(585 * sx, 1645 * sy, 95 * sx, 62 * sy, 0, 0, Math.PI * 2);
+      mctx.ellipse(630 * sx, 2180 * sy, 125 * sx, 78 * sy, 0, 0, Math.PI * 2);
       mctx.fill();
       mctx.fillStyle = "#c88f56";
-      mctx.fillRect(516 * sx, 1510 * sy, 44 * sx, 255 * sy);
-      mctx.fillStyle = "#74d4ec";
+      mctx.fillRect(536 * sx, 2030 * sy, 48 * sx, 295 * sy);
+      // 東側樹之谷「瘦砂湖」大型湖泊 + 觀景木棧橋
+      mctx.fillStyle = "#5fc7e6";
       mctx.beginPath();
-      mctx.ellipse(885 * sx, 1805 * sy, 105 * sx, 65 * sy, 0, 0, Math.PI * 2);
+      mctx.ellipse(3800 * sx, 2245 * sy, 265 * sx, 185 * sy, 0, 0, Math.PI * 2);
       mctx.fill();
+      mctx.fillStyle = "#c88f56";
+      mctx.fillRect(3718 * sx, 2015 * sy, 54 * sx, 110 * sy);
 
       for (const fac of state.facilities) {
         mctx.fillStyle = state.stamps.has(fac.id) ? "#2b8a3e" : "#ffd43b";

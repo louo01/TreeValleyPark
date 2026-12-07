@@ -40,7 +40,7 @@ class TreeValleyGame {
       stamps: this.loadStamps(),
       dugFossils: new Set(),
       bonusPoints: this.loadBonusPoints(),
-      balloon: { x: 260, y: 960, popped: false },
+      balloon: { x: 1020, y: 960, popped: false },
       activeFacility: null,
       nearbyNpc: null,
       moveTarget: null,
@@ -599,9 +599,9 @@ class TreeValleyGame {
       mode: "zipline",
       t: 0,
       duration: 2.2,
-      startX: 2345,
+      startX: 3105,
       startY: 1625,
-      endX: 1950,
+      endX: 2710,
       endY: 1745
     };
     this.showToast("🦅 空中滑索起飛！低頭看看隔壁樹谷農場的水豚吧！");
@@ -613,7 +613,7 @@ class TreeValleyGame {
       mode: "jumptower",
       t: 0,
       duration: 2.1,
-      startX: 1760,
+      startX: 2520,
       startY: 1785
     };
     this.showToast("🎈 勇氣大考驗！安全緩降著陸中～");
